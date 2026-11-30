@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "b0bfb4ebce06638be1ebb0d6a5047c0029ce5e61e6c61d463ec718660d591e40",
+  "manifest_sha256": "2f31e5e34aad966775543ec248b861baa1474a10b7136849b155fb28897aced8",
   "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-catalog-d05019feee56cac39effc66b33afc2b1/manifest.json",
-  "message": "Database links restored: direct NPC, quest, item and spell browsing; accepted preview fixes preserved.",
+  "message": "Area 52 Development bundle: server-owned Featured builds, author credit, readiness and vanity assignment notices.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
