@@ -2,7 +2,7 @@
 import argparse
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import re
 import shutil
 import subprocess
@@ -58,6 +58,29 @@ def validate_release_dll_files(package, root, names):
     validate_dll(package,json.loads(baseline.read_text()),json.loads((root/'cloud/publication/release/manifest.json').read_text()))
 
 
+def windows_compare_path(value):
+    value=str(value)
+    if value[:8].casefold()=='\\\\?\\unc\\':value='\\\\'+value[8:]
+    elif value.startswith('\\\\?\\'):
+        if not re.match(r'^[A-Za-z]:\\',value[4:]):raise ValueError('Unsupported Windows path namespace')
+        value=value[4:]
+    if value.startswith('\\\\.\\'):raise ValueError('Unsupported Windows device path')
+    result=PureWindowsPath(value)
+    if not result.is_absolute():raise ValueError('Absolute resolved Windows path required')
+    return result
+
+
+def contained_path(root, path):
+    parent,child=root.resolve(),path.resolve()
+    if os.name=='nt':parent,child=windows_compare_path(parent),windows_compare_path(child)
+    return child.is_relative_to(parent)
+
+
+def windows_extended_path(path):
+    value=str(windows_compare_path(path))
+    return PureWindowsPath('\\\\?\\UNC\\'+value[2:] if value.startswith('\\\\') else '\\\\?\\'+value)
+
+
 def orchestrate(receipt,check_only,resume,invoke):
     state=json.loads(receipt.read_text()) if receipt.exists() else dict(done=[],status='new')
     done=state['done']
@@ -98,7 +121,7 @@ def validate(manifest):
     names=set()
     for row in p['artifacts']:
         f=(root/row['path']).absolute()
-        if row['path'] in names or not f.resolve().is_relative_to(root.resolve()) or not f.is_file() or sha(f)!=row['sha256']:raise ValueError('Artifact mismatch: '+row['path'])
+        if row['path'] in names or not contained_path(root,f) or not f.is_file() or sha(f)!=row['sha256']:raise ValueError('Artifact mismatch: '+row['path'])
         names.add(row['path'])
     required={'server/package.json','cloud/catalog_handoff.py','cloud/catalog-baseline/handoff.json','cloud/catalog-baseline/worker-before.json','cloud/publication/release-config.json','announcement/config.json','announcement/notes.md','announcement/progress.json','announcement/snapshot.json','announcement/snapshot-remote.py'}
     if not required<=names:raise ValueError('Missing required release inputs')
@@ -108,7 +131,9 @@ def validate(manifest):
     child=json.loads((root/'server/package.json').read_text())
     if child.get('target')!='cloud' or child.get('publish') or child.get('client_replacements'):raise ValueError('Invalid server child')
     import cloud_activation
-    cloud_activation.validate(child,root/'server')
+    childroot=root/'server'
+    if os.name=='nt':childroot=Path(windows_extended_path(childroot.resolve()))
+    cloud_activation.validate(child,childroot)
     for name in ('publish_client_release.py','publication_common.py','publish_package.py'):
         if sha(root/'cloud/publication'/name)!=sha(Path(__file__).with_name(name)):raise ValueError('Publisher changed')
     before=json.loads((root/'cloud/catalog-baseline/worker-before.json').read_text())

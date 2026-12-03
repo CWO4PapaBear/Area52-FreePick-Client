@@ -13,6 +13,40 @@ PATH = Path(__file__).resolve().parents[1]/'tools/deployment/client_catalog_hand
 
 
 class HandoffTests(unittest.TestCase):
+    def test_docker_absence_is_case_insensitive_but_errors_fail_closed(self):
+        from types import SimpleNamespace
+        for stderr in (b'Error: No such object: worker', b'Error: no such object: worker', b'No such container: worker'):
+            with self.subTest(stderr=stderr), patch.object(self.m.subprocess, 'run', return_value=SimpleNamespace(returncode=1, stderr=stderr)):
+                self.assertIsNone(self.m.named_worker('worker'))
+        for stderr in (b'permission denied', b'Cannot connect to Docker daemon', b'inspection timeout'):
+            with self.subTest(stderr=stderr), patch.object(self.m.subprocess, 'run', return_value=SimpleNamespace(returncode=1, stderr=stderr)):
+                with self.assertRaisesRegex(RuntimeError, 'inspection failed'):self.m.named_worker('worker')
+
+    def test_oom_default_equivalence_does_not_hide_runtime_drift(self):
+        original={'Image':'image'}
+        expected={'HostConfig':{'OomKillDisable':False,'ReadonlyRootfs':True}}
+        current={'Image':'image','Config':{},'HostConfig':{'OomKillDisable':None,'ReadonlyRootfs':True}}
+        with patch.object(self.m, 'upgrade_spec', return_value=expected):
+            for value in (None,False):
+                current['HostConfig']['OomKillDisable']=value
+                self.m.verify_upgrade(self.request,current,original,'network')
+            current['HostConfig']['OomKillDisable']=True
+            with self.assertRaisesRegex(RuntimeError,'OomKillDisable'):self.m.verify_upgrade(self.request,current,original,'network')
+            current['HostConfig']['OomKillDisable']=False
+            current['HostConfig']['ReadonlyRootfs']=None
+            with self.assertRaisesRegex(RuntimeError,'ReadonlyRootfs'):self.m.verify_upgrade(self.request,current,original,'network')
+
+    def test_runtime_fingerprint_ignores_only_mount_order(self):
+        a={'Image':'image','Config':{'Env':['secret=unchanged']},'HostConfig':{'ReadonlyRootfs':True},'Mounts':[{'Destination':'/state','Source':'/original/state','RW':True},{'Destination':'/inputs','Source':'/original/inputs','RW':False}]}
+        b=copy.deepcopy(a);b['Mounts'].reverse()
+        self.assertEqual(self.m.runtime_hash(a),self.m.runtime_hash(b))
+        b['Mounts'][0]['RW']=True
+        self.assertNotEqual(self.m.runtime_hash(a),self.m.runtime_hash(b))
+        b=copy.deepcopy(a);b['Mounts'][0]['Source']='/different/state'
+        self.assertNotEqual(self.m.runtime_hash(a),self.m.runtime_hash(b))
+        b=copy.deepcopy(a);b['Mounts'].append(copy.deepcopy(b['Mounts'][0]))
+        with self.assertRaisesRegex(RuntimeError,'Duplicate'):self.m.runtime_hash(b)
+
     def test_upgrade_modules_are_exact_allowlist_and_pinned(self):
         self.h['worker_modules']={'catalog_worker.py':'/opt/featured-catalog/catalog_worker.py'}
         with self.assertRaises(RuntimeError):self.m.module_bindings(self.request,self.stage)

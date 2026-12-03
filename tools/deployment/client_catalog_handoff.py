@@ -30,7 +30,10 @@ def module_bindings(request, directory):
 
 
 def runtime_hash(current):
-    return hashlib.sha256(json.dumps({k:current[k] for k in ('Image','Config','HostConfig','Mounts')},sort_keys=True).encode()).hexdigest()
+    data={k:current[k] for k in ('Image','Config','HostConfig','Mounts')}
+    require(len({m['Destination'] for m in data['Mounts']})==len(data['Mounts']),'Duplicate worker mount destinations')
+    data['Mounts']=sorted(data['Mounts'],key=lambda m:m['Destination'])
+    return hashlib.sha256(json.dumps(data,sort_keys=True).encode()).hexdigest()
 
 
 def upgrade_spec(request, current, network_id):
@@ -48,7 +51,7 @@ def upgrade_spec(request, current, network_id):
 def named_worker(name):
     p=subprocess.run(['docker','inspect',name],capture_output=True,timeout=30)
     if p.returncode:
-        require(b'No such object' in p.stderr or b'No such container' in p.stderr,'Worker inspection failed')
+        require(b'no such object:' in p.stderr.lower() or b'no such container:' in p.stderr.lower(),'Worker inspection failed')
         return None
     return json.loads(p.stdout)[0]
 
@@ -99,7 +102,10 @@ def verify_upgrade(request, current, original, network_id):
     for key in ('User','Env','WorkingDir','Entrypoint','Cmd','Labels'):
         require(current['Config'].get(key)==expected.get(key),'Candidate worker configuration differs: '+key)
     for key in expected['HostConfig']:
-        require(current['HostConfig'].get(key)==expected['HostConfig'].get(key),'Candidate worker runtime differs: '+key)
+        actual=current['HostConfig'].get(key);wanted=expected['HostConfig'].get(key)
+        if key=='OomKillDisable':
+            actual=False if actual is None else actual;wanted=False if wanted is None else wanted
+        require(actual==wanted,'Candidate worker runtime differs: '+key)
 
 
 def check_upgrade(request):

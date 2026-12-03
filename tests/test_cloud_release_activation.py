@@ -8,6 +8,35 @@ spec=importlib.util.spec_from_file_location('cloud_release',path)
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 
 class Flow(unittest.TestCase):
+ def test_windows_canonical_containment_handles_extended_drive_and_unc(self):
+  self.assertTrue(m.windows_compare_path('\\\\?\\C:\\release\\file').is_relative_to(m.windows_compare_path('C:\\release')))
+  self.assertTrue(m.windows_compare_path('\\\\?\\UNC\\host\\share\\release\\file').is_relative_to(m.windows_compare_path('\\\\host\\share\\release')))
+  self.assertFalse(m.windows_compare_path('\\\\?\\C:\\release-other\\file').is_relative_to(m.windows_compare_path('C:\\release')))
+  with self.assertRaises(ValueError):m.windows_compare_path('\\\\?\\GLOBALROOT\\Device\\HarddiskVolume1\\file')
+  self.assertEqual(str(m.windows_extended_path('C:\\release\\file')),'\\\\?\\C:\\release\\file')
+  self.assertEqual(str(m.windows_extended_path('\\\\host\\share\\release')),'\\\\?\\UNC\\host\\share\\release')
+  self.assertEqual(str(m.windows_extended_path('\\\\?\\C:\\release')),'\\\\?\\C:\\release')
+
+ @unittest.skipUnless(os.name=='nt','Windows actual artifact validation')
+ def test_actual_validate_accepts_long_alias_artifact_and_rejects_escape(self):
+  with tempfile.TemporaryDirectory() as d:
+   base=Path(d);tx=base/('long-validation-root-'+'x'*125)/'area52-development-cloud-release-20261203';tx.mkdir(parents=True)
+   alias=m.publication_transaction(tx,True,base/'links')
+   try:
+    root=alias/'payload-preparing';root.mkdir();name='cloud/catalog-baseline/development-bundle-20261203-rewards-appearances';f=root/name;f.parent.mkdir(parents=True);f.write_bytes(b'pinned fixture')
+    package={'id':'area52-fixture','target':'cloud_release','extensions_dll':'excluded','requires_client_closed':False,'runner_sha256':m.sha(m.__file__),'artifacts':[{'path':name,'sha256':m.sha(f)}]}
+    manifest=root/'package.json';manifest.write_text(json.dumps(package));self.assertGreater(len(str(f.resolve())),260)
+    with self.assertRaisesRegex(ValueError,'Missing required release inputs'):m.validate(manifest)
+    f.write_bytes(b'corrupted')
+    with self.assertRaisesRegex(ValueError,'Artifact mismatch'):m.validate(manifest)
+    outside=alias/'outside';outside.write_bytes(b'outside');package['artifacts']=[{'path':'../outside','sha256':m.sha(outside)}];manifest.write_text(json.dumps(package))
+    with self.assertRaisesRegex(ValueError,'Artifact mismatch'):m.validate(manifest)
+   finally:
+    if alias.resolve()==tx.resolve() and tx.resolve().is_relative_to(base.resolve()):
+     if (alias/'payload-preparing').exists():shutil.rmtree(alias/'payload-preparing')
+     if (alias/'outside').exists():(alias/'outside').unlink()
+     os.rmdir(alias)
+
  def test_checkonly_does_not_create_transaction_or_alias(self):
   with tempfile.TemporaryDirectory() as d:
    base=Path(d);manifest=base/'package.json';manifest.write_text('{}');p={'id':'area52-checkonly-fixture'}
