@@ -38,8 +38,20 @@ class CloudTests(unittest.TestCase):
             command.assert_not_called()
         self.assertFalse((self.root / 'deployments').exists())
 
+    def test_nonexecutable_binary_rejected_before_server_access(self):
+        with patch.object(dev.os, 'access', return_value=False), patch.object(dev, 'inspect') as inspect:
+            with self.assertRaisesRegex(RuntimeError, 'not executable'):
+                dev.preflight(self.package, self.root)
+            inspect.assert_not_called()
+
+    def test_executable_binary_proceeds_to_readonly_server_check(self):
+        with patch.object(dev.os, 'access', return_value=True), patch.object(dev, 'inspect',
+                side_effect=RuntimeError('read-only server check')):
+            with self.assertRaisesRegex(RuntimeError, 'read-only server check'):
+                dev.preflight(self.package, self.root)
+
     def test_cache_catalog_readback_allowlist(self):
-        for table, column in [('item_template', 'entry'), ('quest_template', 'ID'),
+        for table, column in [('spell_bonus_data', 'entry'), ('item_template', 'entry'), ('quest_template', 'ID'),
                               ('quest_template_addon', 'ID'), ('item_loot_template', 'Entry')]:
             self.package['verification_query'] = (
                 f'SELECT JSON_ARRAY(`{column}`) FROM {table} WHERE {column} IN (1,2) ORDER BY `{column}`;')
@@ -229,6 +241,7 @@ class CloudTests(unittest.TestCase):
                 with (patch.object(dev, 'ROOT', target), patch.object(dev, 'STATUS', status),
                       patch.object(dev, 'CLIENT', target), patch.object(dev, 'client_closed') as closed,
                       patch.object(dev, 'preflight', return_value=self.current),
+                      patch.object(dev, 'shutdown_notice'),
                       patch.object(dev, 'inspect', return_value={'Id': 'protected'}),
                       patch.object(dev, 'command', return_value=b'') as command,
                       patch.object(dev, 'sql', return_value=b'0') as sql,
@@ -255,6 +268,76 @@ class CloudTests(unittest.TestCase):
                         args = call.args[0]
                         if args[:2] in (['docker', 'stop'], ['docker', 'start'], ['docker', 'rm']):
                             self.assertEqual(args[-1], dev.WORLD)
+
+
+class CountdownTests(unittest.TestCase):
+    def test_empty_realm_skips_countdown(self):
+        current = {'HostConfig': {'RestartPolicy': {'Name': 'unless-stopped'}}}
+        with patch.object(dev, 'sql', return_value=b'0'), patch.object(dev, 'command') as command, patch.object(dev, 'gm') as gm, patch.object(dev, 'inspect', return_value={'State': {'Running': False}}):
+            dev.shutdown_notice({'announcement': 'Repair'}, current)
+        gm.assert_not_called()
+        self.assertEqual(command.call_args.args[0], ['docker', 'stop', '--time', '60', dev.WORLD])
+
+    def test_unknown_population_has_no_shutdown_side_effect(self):
+        with patch.object(dev, 'sql', return_value=b'invalid'), patch.object(dev, 'command') as command:
+            with self.assertRaisesRegex(RuntimeError, 'population'):
+                dev.shutdown_notice({'announcement': 'Repair'}, {})
+        command.assert_not_called()
+
+    def test_full_countdown_and_old_container_restart_disabled(self):
+        current = {'Id': 'original', 'HostConfig': {'RestartPolicy': {'Name': 'unless-stopped'}}}
+        states = [{'Id': 'original', 'State': {'Running': True}},
+                  {'Id': 'original', 'State': {'Running': False}}]
+        with patch.object(dev, 'sql', return_value=b'1'), patch.object(dev, 'command') as command, patch.object(dev, 'gm') as gm, \
+                patch.object(dev, 'inspect', side_effect=states), \
+                patch.object(dev.time, 'monotonic', side_effect=[0, 0, 180, 180]), \
+                patch.object(dev.time, 'sleep'):
+            dev.shutdown_notice({'announcement': 'Pistol Shot rank repair.'}, current)
+        self.assertEqual(gm.call_args_list[0].args[0], 'announce Server restart in 3 minutes: Pistol Shot rank repair.')
+        self.assertEqual(gm.call_args_list[1].args[0], 'server shutdown 180')
+        command.assert_called_once_with(['docker', 'update', '--restart', 'no', dev.WORLD])
+
+
+class CertificationFileTests(unittest.TestCase):
+    def test_enabled_ledger_requires_visible_readable_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root/'etc').mkdir()
+            (root/'etc/worldserver.conf').write_text('CoA.FreePick.TesterCertification = 1\nCoA.FreePick.CertificationFile = "/missing.json"\n')
+            with patch.object(dev, 'ROOT', root), patch.object(dev, 'command', side_effect=RuntimeError('missing')):
+                with self.assertRaisesRegex(RuntimeError, 'ledger is unavailable'):
+                    dev.check_certification_file()
+            with patch.object(dev, 'ROOT', root), patch.object(dev, 'command') as command:
+                dev.check_certification_file()
+                self.assertEqual(command.call_count, 2)
+
+    def test_disabled_certification_does_not_require_file(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root/'etc').mkdir()
+            (root/'etc/worldserver.conf').write_text('CoA.FreePick.TesterCertification = 0\n')
+            with patch.object(dev, 'ROOT', root), patch.object(dev, 'command') as command:
+                dev.check_certification_file()
+                command.assert_not_called()
+
+    def test_uncertain_timer_cancels_before_restoring_restart_policy(self):
+        current = {'Id': 'original', 'HostConfig': {'RestartPolicy': {'Name': 'unless-stopped'}}}
+        with patch.object(dev, 'sql', return_value=b'1'), patch.object(dev, 'command') as command, \
+                patch.object(dev, 'gm', side_effect=[None, RuntimeError('lost response'), None]) as gm, \
+                patch.object(dev, 'inspect', return_value={'State': {'Running': True}}):
+            with self.assertRaisesRegex(RuntimeError, 'lost response'):
+                dev.shutdown_notice({'announcement': 'Repair'}, current)
+        self.assertEqual(gm.call_args.args[0], 'server shutdown cancel')
+        self.assertEqual(command.call_args.args[0], ['docker', 'update', '--restart', 'unless-stopped', dev.WORLD])
+
+    def test_failed_cancellation_does_not_restore_automatic_restart(self):
+        current = {'Id': 'original', 'HostConfig': {'RestartPolicy': {'Name': 'unless-stopped'}}}
+        with patch.object(dev, 'sql', return_value=b'1'), patch.object(dev, 'command') as command, \
+                patch.object(dev, 'gm', side_effect=[None, RuntimeError('lost response'), RuntimeError('cancel failed')]), \
+                patch.object(dev, 'inspect', return_value={'State': {'Running': True}}):
+            with self.assertRaisesRegex(RuntimeError, 'cancel failed'):
+                dev.shutdown_notice({'announcement': 'Repair'}, current)
+        command.assert_called_once_with(['docker', 'update', '--restart', 'no', dev.WORLD])
 
 
 if __name__ == '__main__':

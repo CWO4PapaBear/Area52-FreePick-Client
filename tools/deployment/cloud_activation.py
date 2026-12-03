@@ -80,9 +80,20 @@ def validate(package, payload):
                 'Unapproved cloud client target')
         require(str(target) not in targets and item['artifact'] in names, 'Invalid client artifact')
         targets.add(str(target))
+    dbc_names = set()
+    for item in package.get('server_dbc_overrides', []):
+        require(item['name'] in ('Spell.dbc', 'Item.dbc', 'VanityCollection.dbc'), 'Unapproved server DBC')
+        require(item['name'] not in dbc_names and item['artifact'] in names, 'Invalid server DBC artifact')
+        require(re.fullmatch(r'[0-9a-f]{64}', item['before_sha256']) is not None, 'Invalid server DBC baseline')
+        dbc_names.add(item['name'])
     require(package['runner_sha256'] == digest(__file__), 'Cloud runner changed; requalify package')
+    if 'rollback_rows_sha256' in package:
+        require(re.fullmatch(r'[0-9a-f]{64}', package['rollback_rows_sha256']) is not None,
+                'Invalid rollback row digest')
+    require(type(package.get('featured_cosmetic_v2_rollback_guard', False)) is bool,
+            'Invalid cosmetic rollback guard')
     columns = r'`[A-Za-z0-9_]+`(?:,`[A-Za-z0-9_]+`)*'
-    tables = r'(?:spell_script_names|spell_proc|spell_dbc|spell_group|spell_group_stack_rules|item_template|quest_template|quest_template_addon|item_loot_template|acore_playerbots\.(?:playerbots_legendary_class|playerbots_legendary_weight|playerbots_custom_strategy|playerbots_legendary_pick|playerbots_legendary_enchant))'
+    tables = r'(?:creature_template|creature_template_model|acore_characters\.(?:area52_build|area52_build_revision|area52_build_featured|area52_build_archetype)|spell_script_names|spell_bonus_data|spell_proc|spell_dbc|spell_group|spell_group_stack_rules|item_template|coa_client_vanity_collection|quest_template|quest_template_addon|item_loot_template|acore_playerbots\.(?:playerbots_legendary_class|playerbots_legendary_weight|playerbots_custom_strategy|playerbots_legendary_pick|playerbots_legendary_enchant))'
     pattern = r'SELECT JSON_ARRAY\(' + columns + r'\) FROM ' + tables
     literal = r"(?:-?[0-9]+|'[A-Za-z0-9_-]+')"
     term = r'[A-Za-z0-9_]+\s*(?:=\s*' + literal + r'|IN\s*\(' + literal + r'(?:,\s*' + literal + r')*\))'
@@ -90,6 +101,31 @@ def validate(package, payload):
     queries = [query.strip() for query in package['verification_query'].split(';') if query.strip()]
     require(queries and all(re.fullmatch(pattern, query) for query in queries),
             'Preflight requires allowlisted read-only row queries')
+
+
+def check_cosmetic_rollback(package):
+    if not package.get('featured_cosmetic_v2_rollback_guard'):
+        return
+    result = sql("SELECT COUNT(*) FROM acore_characters.area52_build_revision WHERE "
+                 "LOCATE(CONCAT('###AREA52_FEATURED_COSMETICS',CHAR(10),'2:'),"
+                 "UNHEX(JSON_UNQUOTE(JSON_EXTRACT(document,'$.wire'))))>0;").strip()
+    require(result == b'0',
+            'Rollback blocked: six-slot Featured revisions require the new reader; '
+            'saved builds and ownership retained. Prepare a compatible recovery package.')
+
+
+def check_server_dbcs(current, package):
+    for item in package.get('server_dbc_overrides', []):
+        target = '/data/dbc/' + item['name']
+        matches = [mount for mount in current['Mounts'] if mount['Type'] == 'bind'
+                   and (target == mount['Destination'] or target.startswith(mount['Destination'].rstrip('/') + '/'))]
+        require(bool(matches), 'Missing server DBC baseline mount')
+        mount = max(matches, key=lambda row: len(row['Destination']))
+        source = Path(mount['Source'])
+        relative = target[len(mount['Destination']):].lstrip('/')
+        if relative:
+            source = source / relative
+        require(digest(source) == item['before_sha256'], 'Server DBC baseline drift: ' + item['name'])
 
 
 def readback(package):
@@ -103,7 +139,7 @@ def restore_rows(package, payload):
     require(current == package['after_rows_sha256'],
             'Cloud rollback blocked by unexpected database state; retain transaction for review')
     sql('START TRANSACTION;\n' + (payload / package['rollback']).read_text() + '\nCOMMIT;')
-    require(readback(package) == package['before_rows_sha256'], 'Rollback row mismatch')
+    require(readback(package) == package.get('rollback_rows_sha256', package['before_rows_sha256']), 'Rollback row mismatch')
 
 
 def retained_name(package):
@@ -120,12 +156,14 @@ def check_deployment_target(package):
 
 def preflight(package, payload):
     validate(package, payload)
+    check_cosmetic_rollback(package)
     require(os.access(payload / package['binary'], os.X_OK),
             'Cloud candidate binary is not executable; repair staged file permissions before activation')
     client_closed(package)
     for item in package.get('client_replacements', []):
         require(digest(item['target']) == item['before_sha256'], 'Local client archive drift')
     current = inspect(WORLD)
+    check_server_dbcs(current, package)
     require(current['State']['Running'], 'Cloud worldserver is not running')
     require(fingerprint(current) == package['expected_container_sha256'], 'Cloud container drift')
     require(command(['docker', 'exec', WORLD, 'sha256sum', '/proc/1/exe']).decode().split()[0]
@@ -206,17 +244,26 @@ def shutdown_notice(package, current):
         raise
 
 
-def create_args(current, binary):
+def create_args(current, binary, overrides=(), payload=None):
     host = current['HostConfig']
     require(host['NetworkMode'].startswith('container:'), 'Unexpected cloud network')
     require(not host.get('Privileged') and not host.get('PortBindings'), 'Unsupported cloud host options')
     restart = host.get('RestartPolicy', {}).get('Name', 'no')
     require(restart in ('no', 'always', 'unless-stopped'), 'Unsupported cloud restart policy')
     args = ['docker', 'create', '--name', WORLD, '--network', host['NetworkMode'], '--restart', restart]
+    replacements = {'/data/dbc/' + item['name']: str(payload / item['artifact']) for item in overrides}
+    mounted = set()
     for mount in current['Mounts']:
         require(mount['Type'] == 'bind', 'Unsupported cloud mount')
         source = str(binary) if mount['Destination'] == '/candidate' else mount['Source']
-        args += ['-v', source + ':' + mount['Destination'] + (':ro' if not mount['RW'] else '')]
+        destination = mount['Destination']
+        if destination in replacements:
+            source = replacements[destination]
+        args += ['-v', source + ':' + destination + (':ro' if destination in replacements or not mount['RW'] else '')]
+        mounted.add(destination)
+    for destination, source in replacements.items():
+        if destination not in mounted:
+            args += ['-v', source + ':' + destination + ':ro']
     config = current['Config']
     for value in config.get('Env') or []:
         args += ['-e', value]
@@ -246,7 +293,7 @@ def run(manifest, check_only, resume_publish=False):
     payload = manifest.parent
     package = json.loads(manifest.read_text())
     current = preflight(package, payload)
-    create_args(current, payload / package['binary'])
+    create_args(current, payload / package['binary'], package.get('server_dbc_overrides', []), payload)
     if check_only:
         print('CHECK ONLY: Cloud Server; no activation, restart, installation or publication performed.')
         return
@@ -282,6 +329,7 @@ def run(manifest, check_only, resume_publish=False):
             record('stopping_cloud')
             command(['docker', 'stop', '--time', '60', WORLD])
             require(readback(package) == package['before_rows_sha256'], 'SQL changed while stopping')
+            check_server_dbcs(current, package)
             record('retaining_cloud')
             command(['docker', 'rename', WORLD, retained])
             renamed = True
@@ -304,7 +352,7 @@ def run(manifest, check_only, resume_publish=False):
                 os.replace(temporary, target)
                 require(digest(target) == digest(payload / item['artifact']), 'Client archive readback mismatch')
             record('creating_cloud')
-            command(create_args(current, payload / package['binary']))
+            command(create_args(current, payload / package['binary'], package.get('server_dbc_overrides', []), payload))
             record('starting_cloud')
             command(['docker', 'start', WORLD])
             expected = digest(payload / package['binary'])
@@ -324,6 +372,12 @@ def run(manifest, check_only, resume_publish=False):
                 exists = subprocess.run(['docker', 'inspect', WORLD], capture_output=True).returncode == 0
                 if exists:
                     command(['docker', 'stop', '--time', '60', WORLD])
+                try:
+                    check_cosmetic_rollback(package)
+                except Exception:
+                    record('rollback_blocked')
+                    raise
+                if exists:
                     command(['docker', 'rm', WORLD])
                 if changed:
                     restore_rows(package, payload)

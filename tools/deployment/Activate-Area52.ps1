@@ -20,6 +20,37 @@ if (@($manifest.artifacts | Where-Object { $_.path -ieq 'hooks/Task.ps1' -and (T
 if (-not $ResumePublish -and $manifest.requires_client_closed -and (Get-Process Ascension -ErrorAction SilentlyContinue)) {
     throw 'Close Ascension before running this package.'
 }
+if ($manifest.target -in @('client_release', 'cloud_release')) {
+    $clientReleasePython = 'C:\Users\danie\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe'
+    $releaseRunner = if ($manifest.target -eq 'cloud_release') { 'cloud_release_activation.py' } else { 'client_release_activation.py' }
+    $clientReleaseArguments = @('-B', (Join-Path $PSScriptRoot $releaseRunner), $packagePath)
+    if ($CheckOnly) { $clientReleaseArguments += '--check-only' }
+    if ($ResumePublish) { $clientReleaseArguments += '--resume-publish' }
+    $clientReleasePreviousCert = $env:SSL_CERT_FILE
+    $clientReleasePreviousBytecode = $env:PYTHONDONTWRITEBYTECODE
+    $clientReleaseTrust = Join-Path ([IO.Path]::GetTempPath()) ('area52-client-release-tls-' + [Guid]::NewGuid().ToString('N'))
+    try {
+        . (Join-Path $PSScriptRoot 'publication_tls.ps1')
+        New-Item -ItemType Directory -Path $clientReleaseTrust | Out-Null
+        $env:SSL_CERT_FILE = New-Area52PublicationTrust -Directory $clientReleaseTrust
+        $env:PYTHONDONTWRITEBYTECODE = '1'
+        & $clientReleasePython @clientReleaseArguments
+        if ($LASTEXITCODE -ne 0) {
+            if ($manifest.target -eq 'cloud_release') {
+                throw 'Cloud release stopped. Review retained receipts. After verified server completion, use -ResumePublish to finish launcher delivery and catalog handoff without restarting the server again.'
+            }
+            throw 'Client release stopped. Review its retained receipts; after local installation, use -ResumePublish to finish delivery and catalog handoff. No game server was restarted.'
+        }
+    } finally {
+        $env:SSL_CERT_FILE = $clientReleasePreviousCert
+        $env:PYTHONDONTWRITEBYTECODE = $clientReleasePreviousBytecode
+        if (Test-Path -LiteralPath $clientReleaseTrust) {
+            Remove-Item -LiteralPath (Join-Path $clientReleaseTrust 'publication-ca.pem') -ErrorAction SilentlyContinue
+            Remove-Item -LiteralPath $clientReleaseTrust -ErrorAction SilentlyContinue
+        }
+    }
+    return
+}
 if ($manifest.target -eq 'combined') {
     if ($ResumePublish) { throw 'Combined server activation does not resume publication.' }
     $combinedPython = 'C:\Users\danie\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe'

@@ -11,6 +11,19 @@ spec.loader.exec_module(activation)
 
 
 class DeploymentTests(unittest.TestCase):
+    def test_exited_candidate_retains_private_log_before_replacement(self):
+        state = {'Running': False, 'ExitCode': 1, 'StartedAt': 'start', 'OOMKilled': False}
+        container = {'Id': 'candidate-id', 'State': state}
+        with patch.object(activation, 'inspect', return_value=container), patch.object(activation.subprocess, 'run') as logs:
+            logs.return_value = activation.subprocess.CompletedProcess([], 0, b'candidate startup', b'fatal detail')
+            with self.assertRaisesRegex(RuntimeError, 'exit code 1'):
+                activation.ready(transaction=self.transaction)
+            self.assertIn('candidate-id', logs.call_args.args[0])
+            self.assertIn(b'fatal detail', (self.transaction / 'candidate-startup.log').read_bytes())
+            with self.assertRaisesRegex(RuntimeError, 'exit code 1'):
+                activation.ready(transaction=self.transaction)
+            self.assertEqual(logs.call_count, 1)
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
@@ -70,13 +83,13 @@ class DeploymentTests(unittest.TestCase):
 
     def simulate(self, failure=None):
         def inspect(name):
-            return {'State': {'StartedAt': 'unchanged', 'Running': False}}
+            return {'Id': 'candidate-id', 'State': {'StartedAt': 'unchanged', 'Running': False}}
         expected = activation.digest(self.source / 'worldserver')
         mocks = [patch.object(activation, 'inspect', side_effect=inspect),
                  patch.object(activation, 'execute', return_value=''),
                  patch.object(activation, 'gm'), patch.object(activation, 'compose'),
                  patch.object(activation, 'ready', side_effect=[RuntimeError('bad startup'), None] if failure == 'startup' else None),
-                 patch.object(activation, 'current_binary', return_value='old' if failure == 'startup' else expected)]
+                 patch.object(activation, 'current_binary', side_effect=[RuntimeError('container stopped'), 'old'] if failure == 'post-ready' else None, return_value='old' if failure == 'startup' else expected)]
         for mock in mocks:
             self.enterContext(mock)
         activation.activate(self.package, self.source, self.transaction)
@@ -95,6 +108,18 @@ class DeploymentTests(unittest.TestCase):
         self.assertEqual(self.target.read_text(), 'old source')
         self.assertEqual(self.compose.read_bytes(), old)
         self.assertEqual(json.loads((self.transaction / 'state.json').read_text())['status'], 'rolled_back')
+
+    def test_exit_after_ready_captures_candidate_before_rollback_stops_it(self):
+        with patch.object(activation, 'retain_startup_failure') as retain:
+            def capture(transaction, phase, container):
+                self.assertEqual(container['Id'], 'candidate-id')
+                self.assertEqual(phase, 'candidate')
+                self.assertNotIn(unittest.mock.call('stop', '-t', '60', 'worldserver'), activation.compose.mock_calls)
+            retain.side_effect=capture
+            with self.assertRaisesRegex(RuntimeError, 'container stopped'):
+                self.simulate('post-ready')
+            retain.assert_called_once()
+            self.assertEqual(json.loads((self.transaction / 'state.json').read_text())['status'], 'rolled_back')
 
     def test_publish_failure_does_not_revert_running_server(self):
         self.package['publish'] = [{'script': 'release.py', 'args': [], 'timeout': 30}]
@@ -127,6 +152,29 @@ class DeploymentTests(unittest.TestCase):
             activation.activate(self.package, self.source, self.transaction)
         self.assertEqual(phases, ['preflight', 'backup', 'apply', 'rollback'])
         self.assertEqual(self.target.read_text(), 'old source')
+
+
+    def test_recovery_requires_hashed_steps(self):
+        self.package['stopped_recovery'] = {'check': {'script': 'missing.py', 'args': [], 'timeout': 10},
+                                            'execute': {'script': 'missing.py', 'args': [], 'timeout': 10}}
+        with self.assertRaisesRegex(RuntimeError, 'hashed Python artifact'):
+            activation.validate(self.package, self.source)
+
+    def test_recovery_check_only_dispatches_only_check(self):
+        import sys
+        (self.source / 'recovery.py').write_text('pass')
+        self.package['artifacts'].append({'path': 'recovery.py', 'sha256': activation.digest(self.source / 'recovery.py')})
+        self.package['stopped_recovery'] = {phase: {'script': 'recovery.py', 'args': [phase], 'timeout': 10}
+                                            for phase in ('check', 'execute')}
+        manifest = self.source / 'package.json'
+        manifest.write_text(json.dumps(self.package))
+        self.enterContext(patch.object(sys, 'argv', ['activate.py', str(manifest), '--check-only']))
+        step = self.enterContext(patch.object(activation, 'run_step'))
+        live = self.enterContext(patch.object(activation, 'activate'))
+        activation.main()
+        self.assertEqual(step.call_args.args[0]['args'], ['check'])
+        live.assert_not_called()
+        self.assertFalse((activation.TRANSACTIONS / self.package['id']).exists())
 
 
 if __name__ == '__main__':
