@@ -11,10 +11,16 @@ def ensure_closed():
     if state_file or nonce:
         if not state_file or not nonce:
             raise RuntimeError('Incomplete Windows client-state probe')
-        try:
-            state = json.loads(Path(state_file).read_text(encoding='utf-8-sig'))
-        except (OSError, ValueError) as error:
-            raise RuntimeError('Windows client-state probe is unavailable') from error
+        # Windows/WSL readers can briefly contend with a snapshot replacement.
+        # Retry reads only; never accept stale, mismatched or open-client data.
+        for attempt in range(5):
+            try:
+                state = json.loads(Path(state_file).read_text(encoding='utf-8-sig'))
+                break
+            except (OSError, ValueError) as error:
+                if attempt == 4:
+                    raise RuntimeError('Windows client-state probe is unavailable') from error
+                time.sleep(0.05)
         age = time.time() * 1000 - state.get('checked_at_ms', 0)
         if state.get('nonce') != nonce or not -1000 <= age <= 3000:
             raise RuntimeError('Windows client-state probe is stale or does not match this activation')
