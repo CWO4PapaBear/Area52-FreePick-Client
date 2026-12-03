@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "d1107bfe592e2237a0c26da36a9f8afa08fbb69b888d33b789e3ce15a468f62f",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-catalog-6f00d50dce859ba3a73a9179412e48a2/manifest.json",
-  "message": "Featured Build catalog updated.",
+  "manifest_sha256": "8e17b2f1f9da836c3156f4452064a674eea9748202e25399a57ac953913619b1",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-development-cloud-20261203/manifest.json",
+  "message": "Master of Shadows verification, cosmetic rewards and search, movement and Character Creation preview repairs.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
