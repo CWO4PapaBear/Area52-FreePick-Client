@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "14a332d0bd75fcc5b2d4e6ab1023d65651e7eee4c9783c4b7683bb4110800da6",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-catalog-02185f01cbd2ff81d36e3f8e338fee3b/manifest.json",
-  "message": "Featured Build catalog updated.",
+  "manifest_sha256": "dd4dffc409f242d8b9c9edd04ca4321e9e9da70e6cbedcb9e9f5d3954deba08a",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-development-cloud-20261204/manifest.json",
+  "message": "Featured editor READY controls, account outfits, archetype sets and preview improvements.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
