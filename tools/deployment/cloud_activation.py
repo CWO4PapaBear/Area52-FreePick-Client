@@ -92,14 +92,23 @@ def validate(package, payload):
                 'Invalid rollback row digest')
     require(type(package.get('featured_cosmetic_v2_rollback_guard', False)) is bool,
             'Invalid cosmetic rollback guard')
+    require(type(package.get('account_outfit_readback', False)) is bool, 'Invalid account outfit readback')
+    recovery = package.get('account_outfit_recovery_rows_sha256', [])
+    require(isinstance(recovery, list) and (not recovery or package.get('account_outfit_readback'))
+            and len(recovery) <= 1 and all(isinstance(value, str) and re.fullmatch(r'[0-9a-f]{64}', value)
+                                         for value in recovery), 'Invalid account outfit recovery digest')
     columns = r'`[A-Za-z0-9_]+`(?:,`[A-Za-z0-9_]+`)*'
-    tables = r'(?:creature_template|creature_template_model|acore_characters\.(?:area52_build|area52_build_revision|area52_build_featured|area52_build_archetype)|spell_script_names|spell_bonus_data|spell_proc|spell_dbc|spell_group|spell_group_stack_rules|item_template|coa_client_vanity_collection|quest_template|quest_template_addon|item_loot_template|acore_playerbots\.(?:playerbots_legendary_class|playerbots_legendary_weight|playerbots_custom_strategy|playerbots_legendary_pick|playerbots_legendary_enchant))'
+    tables = r'(?:conditions|creature_template|creature_template_model|acore_characters\.(?:area52_build|area52_build_revision|area52_build_featured|area52_build_archetype)|spell_script_names|spell_bonus_data|spell_proc|spell_dbc|spell_group|spell_group_stack_rules|item_template|coa_client_vanity_collection|quest_template|quest_template_addon|item_loot_template|acore_playerbots\.(?:playerbots_legendary_class|playerbots_legendary_weight|playerbots_custom_strategy|playerbots_legendary_pick|playerbots_legendary_enchant))'
     pattern = r'SELECT JSON_ARRAY\(' + columns + r'\) FROM ' + tables
     literal = r"(?:-?[0-9]+|'[A-Za-z0-9_-]+')"
     term = r'[A-Za-z0-9_]+\s*(?:=\s*' + literal + r'|IN\s*\(' + literal + r'(?:,\s*' + literal + r')*\))'
     pattern += r' WHERE ' + term + r'(?:\s+(?:AND|OR)\s+' + term + r')* ORDER BY ' + columns
     queries = [query.strip() for query in package['verification_query'].split(';') if query.strip()]
-    require(queries and all(re.fullmatch(pattern, query) for query in queries),
+    outfit_query = ('SELECT JSON_ARRAY(c.account,o.guid,c.name,o.name,o.appearances) FROM '
+                    'acore_characters.character_appearance_outfit o JOIN acore_characters.characters c '
+                    'ON c.guid=o.guid ORDER BY c.account,o.guid,HEX(o.name)')
+    require(queries and all(re.fullmatch(pattern, query) or
+                           (package.get('account_outfit_readback') and query == outfit_query) for query in queries),
             'Preflight requires allowlisted read-only row queries')
 
 
@@ -129,14 +138,25 @@ def check_server_dbcs(current, package):
 
 
 def readback(package):
-    return hashlib.sha256(sql(package['verification_query'])).hexdigest()
+    data = sql(package['verification_query'])
+    if package.get('account_outfit_readback'):
+        exists = sql("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='acore_characters' "
+                     "AND table_name='account_appearance_outfit';")
+        require(exists in (b'0\n', b'1\n'), 'Invalid account outfit table readback')
+        data += exists
+        if exists == b'1\n':
+            data += sql('SELECT account_id,HEX(name),HEX(appearances) FROM '
+                        'acore_characters.account_appearance_outfit ORDER BY account_id,HEX(name);')
+    return hashlib.sha256(data).hexdigest()
 
 
 def restore_rows(package, payload):
     current = readback(package)
     if current == package['before_rows_sha256']:
         return
-    require(current == package['after_rows_sha256'],
+    if package.get('account_outfit_readback') and current == package.get('rollback_rows_sha256'):
+        return
+    require(current in [package['after_rows_sha256'], *package.get('account_outfit_recovery_rows_sha256', [])],
             'Cloud rollback blocked by unexpected database state; retain transaction for review')
     sql('START TRANSACTION;\n' + (payload / package['rollback']).read_text() + '\nCOMMIT;')
     require(readback(package) == package.get('rollback_rows_sha256', package['before_rows_sha256']), 'Rollback row mismatch')
