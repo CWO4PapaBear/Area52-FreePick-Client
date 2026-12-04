@@ -1,8 +1,8 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "768678149341fd06325fb1648128057e7101be1cc90be57e78b20762b261d5c2",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-catalog-ec6f4e9d1f67d7e0a43e589ecbf1ae73/manifest.json",
+  "manifest_sha256": "3d6b621600f1bf67a88821026d08c94754e7a4f77a0113b72c327ce955629be0",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-catalog-c80d0fcd7be2d5b45c2296186d7e21ee/manifest.json",
   "message": "Featured Build catalog updated.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
