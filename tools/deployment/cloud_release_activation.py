@@ -19,10 +19,16 @@ def validate_dll(package, before, after):
     if package.get('extensions_dll')=='excluded':
         if old!=new:raise ValueError('Unapproved tester DLL change')
         return
+    approvals={
+        'area52-development-cloud-release-20261203':(
+            '374e53cad18d5e1a572aebbcff9e35be62061020eb074d4355a44172de32e9e7',
+            'f1969c9d338ec1c643012e4ec52cf48274b9d852439fee42fe93b91310da8c94'),
+        'area52-development-cloud-release-20261204':(
+            'f1969c9d338ec1c643012e4ec52cf48274b9d852439fee42fe93b91310da8c94',
+            '0abb7cb9e3f12fbd468bd8d3603998d8b6b6d6129c8c2faa14588fae557e02bc')}
+    approved=approvals.get(package.get('id'))
     if (package.get('extensions_dll')!='approved_tester_weapon_preview' or
-        package.get('id')!='area52-development-cloud-release-20261203' or
-        old!=['374e53cad18d5e1a572aebbcff9e35be62061020eb074d4355a44172de32e9e7'] or
-        new!=['f1969c9d338ec1c643012e4ec52cf48274b9d852439fee42fe93b91310da8c94']):
+        not approved or old!=[approved[0]] or new!=[approved[1]]):
         raise ValueError('Tester DLL approval does not match exact release and hashes')
 
 

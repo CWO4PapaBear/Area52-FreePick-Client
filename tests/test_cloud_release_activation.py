@@ -8,6 +8,15 @@ spec=importlib.util.spec_from_file_location('cloud_release',path)
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 
 class Flow(unittest.TestCase):
+ def test_december4_hoplite_dll_approval_is_exact(self):
+  def manifest(h):return {'components':[{'files':[{'path':'Extensions.dll','sha256':h}]}]}
+  old='f1969c9d338ec1c643012e4ec52cf48274b9d852439fee42fe93b91310da8c94'
+  new='0abb7cb9e3f12fbd468bd8d3603998d8b6b6d6129c8c2faa14588fae557e02bc'
+  p={'id':'area52-development-cloud-release-20261204','extensions_dll':'approved_tester_weapon_preview'}
+  m.validate_dll(p,manifest(old),manifest(new))
+  for ident,before,after in [('area52-other',old,new),(p['id'],'a'*64,new),(p['id'],old,'b'*64)]:
+   with self.assertRaises(ValueError):m.validate_dll(dict(p,id=ident),manifest(before),manifest(after))
+
  def test_windows_canonical_containment_handles_extended_drive_and_unc(self):
   self.assertTrue(m.windows_compare_path('\\\\?\\C:\\release\\file').is_relative_to(m.windows_compare_path('C:\\release')))
   self.assertTrue(m.windows_compare_path('\\\\?\\UNC\\host\\share\\release\\file').is_relative_to(m.windows_compare_path('\\\\host\\share\\release')))
