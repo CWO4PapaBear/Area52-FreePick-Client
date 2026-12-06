@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "d74c3ab5a1d5a9f6af4c320dd392ef8c7fb4acceaf6981353f9d459b54ec8f49",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-catalog-b6c14e96e67d83e60a7adb6258eb31c3/manifest.json",
-  "message": "Featured Build catalog updated.",
+  "manifest_sha256": "89ca5a4601452494d7ee8f1276ff0693346bfd3cc70661fe869ac7f106a187b8",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-exorcist-cloud-20261206/manifest.json",
+  "message": "Exorcist Slash prerequisites and concise tooltips.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
