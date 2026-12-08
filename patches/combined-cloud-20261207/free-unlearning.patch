@@ -1,0 +1,12 @@
+--- a/AscCARules.cpp
++++ b/AscCARules.cpp
+@@ -921,7 +921,8 @@
+     TokenCost UnlearnCost(const Build& b, Row r)
+     {
+         TokenCost c{0, 0, 0, 0};
+-        if (b.level <= 10 || RowHasFlag(r, 0x2000))
++        const bool* freeResets = AscConfig::Bool("CONFIG_AREA52_FREE_RESETS");
++        if ((freeResets && *freeResets) || b.level <= 10 || RowHasFlag(r, 0x2000))
+             return c;
+         const double level = static_cast<double>(b.level);
+         const uint32_t tier = level <= 19.0 ? 32 : (level >= 20.0 && level <= 29.0) ? 71 : (level >= 30.0 && level <= 49.0) ? 521
