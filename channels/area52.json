@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "0ff72a5fbd6fbc12657c6dd7c4a2d8b1d69936f3baff664a1413f16b850ebe3e",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-locust-editor-20261208/manifest.json",
-  "message": "Locust Ranger Featured pet/save repair and preview button spacing.",
+  "manifest_sha256": "86467f5c661375f1466129feb950d4c6babf358d427f78f2b5b425333214b901",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-catalog-8d50d23d082b6edecbb08687641bc1f0/manifest.json",
+  "message": "Featured Build catalog updated.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
