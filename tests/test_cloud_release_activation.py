@@ -8,6 +8,16 @@ spec=importlib.util.spec_from_file_location('cloud_release',path)
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 
 class Flow(unittest.TestCase):
+ def test_december7_free_unlearning_approval_is_exact(self):
+  def manifest(h):return {'components':[{'files':[{'path':'Extensions.dll','sha256':h}]}]}
+  old='0abb7cb9e3f12fbd468bd8d3603998d8b6b6d6129c8c2faa14588fae557e02bc'
+  new='72e714af4ddbbb7f25637b4286f9a03e759ace15e96f9f0213fc0652446713df'
+  p={'id':'area52-combined-cloud-release-20261207','extensions_dll':'approved_tester_free_unlearning'}
+  m.validate_dll(p,manifest(old),manifest(new))
+  for ident,before,after in [('area52-other',old,new),(p['id'],'a'*64,new),(p['id'],old,'b'*64)]:
+   with self.assertRaises(ValueError):m.validate_dll(dict(p,id=ident),manifest(before),manifest(after))
+  with self.assertRaises(ValueError):m.validate_dll(dict(p,extensions_dll='approved_tester_weapon_preview'),manifest(old),manifest(new))
+
  def test_december4_hoplite_dll_approval_is_exact(self):
   def manifest(h):return {'components':[{'files':[{'path':'Extensions.dll','sha256':h}]}]}
   old='f1969c9d338ec1c643012e4ec52cf48274b9d852439fee42fe93b91310da8c94'

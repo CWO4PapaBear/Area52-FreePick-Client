@@ -1,0 +1,536 @@
+{
+  "patch-D.MPQ": {
+    "921": {
+      "170": {
+        "before": "Pick the target's pocket, taking loot from them!\n\n@ext:|cffff0000NOT VERIFIED|r:ext@",
+        "after": "Pick the target's pocket, taking loot from them!\n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "31228": {
+      "170": {
+        "before": "You have a $s1% chance to fully absorb an attack which would otherwise kill you, up to a maximum of 15% of your total health. In addition, all damage taken will be reduced by 50% for $45182d. \r\n\r\n\n\n|cFFAAAAAACapstone Bonus: With the final rank of this talent, cheating death also resets your Vanish.|r\n\n@ext:This effect shares a 2 minute cooldown with Ardent Defender and Spirit of Redemption.\n\n|cffff0000NOT VERIFIED|r:ext@",
+        "after": "You have a $s1% chance to fully absorb an attack which would otherwise kill you, up to a maximum of 15% of your total health. In addition, all damage taken will be reduced by 50% for $45182d. \r\n\r\n\n\n|cFFAAAAAACapstone Bonus: With the final rank of this talent, cheating death also resets your Vanish.|r\n\n@ext:This effect shares a 2 minute cooldown with Ardent Defender and Spirit of Redemption.\n\n|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "31229": {
+      "170": {
+        "before": "You have a $s1% chance to fully absorb an attack which would otherwise kill you, up to a maximum of 15% of your total health. In addition, all damage taken will be reduced by 50% for $45182d. \r\n\r\n\n\n|cFFAAAAAACapstone Bonus: With the final rank of this talent, cheating death also resets your Vanish.|r\n\n@ext:This effect shares a 2 minute cooldown with Ardent Defender and Spirit of Redemption.\n\n|cffff0000NOT VERIFIED|r:ext@",
+        "after": "You have a $s1% chance to fully absorb an attack which would otherwise kill you, up to a maximum of 15% of your total health. In addition, all damage taken will be reduced by 50% for $45182d. \r\n\r\n\n\n|cFFAAAAAACapstone Bonus: With the final rank of this talent, cheating death also resets your Vanish.|r\n\n@ext:This effect shares a 2 minute cooldown with Ardent Defender and Spirit of Redemption.\n\n|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "31230": {
+      "170": {
+        "before": "You have a $s1% chance to fully absorb an attack which would otherwise kill you, up to a maximum of 15% of your total health. In addition, all damage taken will be reduced by 50% for $45182d. \r\n\r\n\n\nCapstone Bonus: With the final rank of this talent, cheating death also resets your Vanish.\n\n@ext:This effect shares a 2 minute cooldown with Ardent Defender and Spirit of Redemption.\n\n|cffff0000NOT VERIFIED|r:ext@",
+        "after": "You have a $s1% chance to fully absorb an attack which would otherwise kill you, up to a maximum of 15% of your total health. In addition, all damage taken will be reduced by 50% for $45182d. \r\n\r\n\n\nCapstone Bonus: With the final rank of this talent, cheating death also resets your Vanish.\n\n@ext:This effect shares a 2 minute cooldown with Ardent Defender and Spirit of Redemption.\n\n|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "34455": {
+      "170": {
+        "before": "Increases the damage of all party and raid members by $75593s1%.\r\n\n\r\n\r\nIncreases the damage dealt by Arcane Shot and Steady Shot by $s3%.\n\n@ext:Does not stack with other similar effects.\n\n|cffff0000NOT VERIFIED|r:ext@",
+        "after": "While you have an active pet, increases the damage of all party and raid members by $75593s1%.\r\n\n\r\n\r\nIncreases the damage dealt by Arcane Shot and Steady Shot by $s3%.\n\n@ext:Does not stack with other similar effects.\n\n|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "34459": {
+      "170": {
+        "before": "Increases the damage of all party and raid members by $75446s1%.\r\n\n\r\n\r\nIncreases the damage dealt by Arcane Shot and Steady Shot by $s3%.\n\n@ext:Does not stack with other similar effects.\n\n|cffff0000NOT VERIFIED|r:ext@",
+        "after": "While you have an active pet, increases the damage of all party and raid members by $75446s1%.\r\n\n\r\n\r\nIncreases the damage dealt by Arcane Shot and Steady Shot by $s3%.\n\n@ext:Does not stack with other similar effects.\n\n|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "34460": {
+      "170": {
+        "before": "Increases the damage of all party and raid members by $75447s1%.\r\n\n\r\n\r\nIncreases the damage dealt by Arcane Shot and Steady Shot by $s3%.\n\n@ext:Does not stack with other similar effects.\n\n|cffff0000NOT VERIFIED|r:ext@",
+        "after": "While you have an active pet, increases the damage of all party and raid members by $75447s1%.\r\n\n\r\n\r\nIncreases the damage dealt by Arcane Shot and Steady Shot by $s3%.\n\n@ext:Does not stack with other similar effects.\n\n|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "47541": {
+      "170": {
+        "before": "Fire a blast of unholy energy, causing $<damage> Shadow damage to an enemy target or healing $<healing> damage from a friendly Undead target$?s58677[.  Refunds $58677s1 runic power when used to heal.][.]\n\n@ext:|cffff0000NOT VERIFIED|r:ext@",
+        "after": "Fire a blast of unholy energy, causing $<damage> Shadow damage to an enemy target or healing $<healing> damage from a friendly Undead target$?s58677[.  Refunds $58677s1 runic power when used to heal.][.]\n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "49892": {
+      "170": {
+        "before": "Fire a blast of unholy energy, causing $<damage> Shadow damage to an enemy target or healing $<healing> damage from a friendly Undead target$?s58677[.  Refunds $58677s1 runic power when used to heal.][.]\n\n@ext:|cffff0000NOT VERIFIED|r:ext@",
+        "after": "Fire a blast of unholy energy, causing $<damage> Shadow damage to an enemy target or healing $<healing> damage from a friendly Undead target$?s58677[.  Refunds $58677s1 runic power when used to heal.][.]\n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "49893": {
+      "170": {
+        "before": "Fire a blast of unholy energy, causing $<damage> Shadow damage to an enemy target or healing $<healing> damage from a friendly Undead target$?s58677[.  Refunds $58677s1 runic power when used to heal.][.]\n\n@ext:|cffff0000NOT VERIFIED|r:ext@",
+        "after": "Fire a blast of unholy energy, causing $<damage> Shadow damage to an enemy target or healing $<healing> damage from a friendly Undead target$?s58677[.  Refunds $58677s1 runic power when used to heal.][.]\n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "49894": {
+      "170": {
+        "before": "Fire a blast of unholy energy, causing $<damage> Shadow damage to an enemy target or healing $<healing> damage from a friendly Undead target$?s58677[.  Refunds $58677s1 runic power when used to heal.][.]\n\n@ext:|cffff0000NOT VERIFIED|r:ext@",
+        "after": "Fire a blast of unholy energy, causing $<damage> Shadow damage to an enemy target or healing $<healing> damage from a friendly Undead target$?s58677[.  Refunds $58677s1 runic power when used to heal.][.]\n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "49895": {
+      "170": {
+        "before": "Fire a blast of unholy energy, causing $<damage> Shadow damage to an enemy target or healing $<healing> damage from a friendly Undead target$?s58677[.  Refunds $58677s1 runic power when used to heal.][.]\n\n@ext:|cffff0000NOT VERIFIED|r:ext@",
+        "after": "Fire a blast of unholy energy, causing $<damage> Shadow damage to an enemy target or healing $<healing> damage from a friendly Undead target$?s58677[.  Refunds $58677s1 runic power when used to heal.][.]\n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "414023": {
+      "170": {
+        "before": "@req:5176@\nHunter Shots and Stings has a $984928h% chance to grant |cFFFFFFFFWild Wrath|r, Steady Shot and Chimera Shot have a $h% chance to grant you |cFFFFFFFFWild Wrath|r.\n@s:414024:0@\n\n@ext:|cffff0000NOT VERIFIED|r:ext@",
+        "after": "@req:5176@\nHunter Shots and Stings has a $984928h% chance to grant |cFFFFFFFFWild Wrath|r, Steady Shot and Chimera Shot have a $h% chance to grant you |cFFFFFFFFWild Wrath|r.\n@s:414024:0@\n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "913958": {
+      "170": {
+        "before": "Reduces the chance enemies have to detect you while using Stealth or Prowl.\n\n@ext:|cffff0000NOT VERIFIED|r:ext@",
+        "after": "Reduces the chance enemies have to detect you while using Stealth or Prowl.\n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "914113": {
+      "170": {
+        "before": "Increases the chance to apply Deadly Poison to your target by 3% and the frequency of applying Instant Poison to your target by 6%.\n\n@ext:|cffff0000NOT VERIFIED|r:ext@",
+        "after": "Increases the chance to apply Deadly Poison to your target by 3% and the frequency of applying Instant Poison to your target by 6%.\n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "926174": {
+      "170": {
+        "before": "@req:53209@\nYour Chimera Shot or Mongoose Bite apply a stack of Cobra Venom to the target dealing Nature damage every 3 sec for 15 sec and stacks up to 3 times. \n\nUpon reaching 3 stacks or when the target dies, the poison is expunged, dealing Nature damage to the target and enemies within 10 yards.\n\n@ext:|cffff0000NOT VERIFIED|r:ext@",
+        "after": "@req:53209@\nYour Chimera Shot or Mongoose Bite apply a stack of Cobra Venom to the target dealing Nature damage every 3 sec for 15 sec and stacks up to 3 times. \n\nUpon reaching 3 stacks or when the target dies, the poison is expunged, dealing Nature damage to the target and enemies within 10 yards.\n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "934455": {
+      "170": {
+        "before": "Increases the damage dealt by Arcane Shot and Steady Shot by 5%.\n\n@ext:|cffff0000NOT VERIFIED|r:ext@",
+        "after": "Increases the damage dealt by Arcane Shot and Steady Shot by 5%.\n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "954044": {
+      "170": {
+        "before": "@req:53217@\r\nWhen |cFFFFFFFFLocust Shot|r or |cFFFFFFFFToxic Surge|r hits a target afflicted by your Serpent Sting it reduces the cooldown of your Chimera shot by $/1000;954054s1 seconds.\r\n\r\nWild Quiver hits on targets affected by your |cFFFFFFFFInsect Swarm|r deal additional Nature damage to nearby enemies. Damage is increased on targets affected by your |cFFFFFFFFSerpent Sting|r.\r\n\r\nChimera Shot and |cFFFFFFFFToxic Surge|r can now trigger |cFFFFFFFFWild Quiver|r. \r\n\r\n@s:954052:0@\r\n@s:984672:0@\n\n@ext:|cffff0000NOT VERIFIED|r:ext@",
+        "after": "@req:53217@\r\nWhen |cFFFFFFFFLocust Shot|r or |cFFFFFFFFToxic Surge|r hits a target afflicted by your Serpent Sting it reduces the cooldown of your Chimera shot by $/1000;954054s1 seconds.\r\n\r\nWild Quiver hits on targets affected by your |cFFFFFFFFInsect Swarm|r deal additional Nature damage to nearby enemies. Damage is increased on targets affected by your |cFFFFFFFFSerpent Sting|r.\r\n\r\nChimera Shot and |cFFFFFFFFToxic Surge|r can now trigger |cFFFFFFFFWild Quiver|r. \r\n\r\n@s:954052:0@\r\n@s:984672:0@\n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "954052": {
+      "170": {
+        "before": "@req:56641@\r\nLocust Shot deals $s2% weapon damage as Nature damage, scales with Steady Shot modifiers. This ability is castable while moving. ",
+        "after": "@req:56641@\r\nLocust Shot deals $s2% weapon damage as Nature damage, scales with Steady Shot modifiers. This ability is castable while moving. \n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "954475": {
+      "170": {
+        "before": "@req:56641@\r\nLocust Shot deals $s2% weapon damage as Nature damage, scales with Steady Shot modifiers. This ability is castable while moving. ",
+        "after": "@req:56641@\r\nLocust Shot deals $s2% weapon damage as Nature damage, scales with Steady Shot modifiers. This ability is castable while moving. \n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "954476": {
+      "170": {
+        "before": "@req:56641@\r\nLocust Shot deals $s2% weapon damage as Nature damage, scales with Steady Shot modifiers. This ability is castable while moving. ",
+        "after": "@req:56641@\r\nLocust Shot deals $s2% weapon damage as Nature damage, scales with Steady Shot modifiers. This ability is castable while moving. \n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "954477": {
+      "170": {
+        "before": "@req:56641@\r\nLocust Shot deals $s2% weapon damage as Nature damage, scales with Steady Shot modifiers. This ability is castable while moving. ",
+        "after": "@req:56641@\r\nLocust Shot deals $s2% weapon damage as Nature damage, scales with Steady Shot modifiers. This ability is castable while moving. \n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "954478": {
+      "170": {
+        "before": "@req:56641@\r\nLocust Shot deals $s2% weapon damage as Nature damage, scales with Steady Shot modifiers. This ability is castable while moving. ",
+        "after": "@req:56641@\r\nLocust Shot deals $s2% weapon damage as Nature damage, scales with Steady Shot modifiers. This ability is castable while moving. \n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "954479": {
+      "170": {
+        "before": "@req:56641@\r\nLocust Shot deals $s2% weapon damage as Nature damage, scales with Steady Shot modifiers. This ability is castable while moving. ",
+        "after": "@req:56641@\r\nLocust Shot deals $s2% weapon damage as Nature damage, scales with Steady Shot modifiers. This ability is castable while moving. \n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "954480": {
+      "170": {
+        "before": "@req:56641@\r\nLocust Shot deals $s2% weapon damage as Nature damage, scales with Steady Shot modifiers. This ability is castable while moving. ",
+        "after": "@req:56641@\r\nLocust Shot deals $s2% weapon damage as Nature damage, scales with Steady Shot modifiers. This ability is castable while moving. \n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "954481": {
+      "170": {
+        "before": "@req:56641@\r\nLocust Shot deals $s2% weapon damage as Nature damage, scales with Steady Shot modifiers. This ability is castable while moving. ",
+        "after": "@req:56641@\r\nLocust Shot deals $s2% weapon damage as Nature damage, scales with Steady Shot modifiers. This ability is castable while moving. \n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "979113": {
+      "170": {
+        "before": "@req:2842@\nIf you know Poisons you also learn |cFFFFFFFFPoison Bomb|r.\n@s:979114:0@\nUsing Envenom or Eviscerate has a 20% chance per combo point used to reduce Poison Bombs remaining cooldown by 4 seconds.\n\n@ext:|cffff0000NOT VERIFIED|r:ext@",
+        "after": "@req:2842@\nIf you know Poisons you also learn |cFFFFFFFFPoison Bomb|r.\n@s:979114:0@\nUsing Envenom or Eviscerate has a 20% chance per combo point used to reduce Poison Bombs remaining cooldown by 4 seconds.\n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "984672": {
+      "170": {
+        "before": "Casting Scorpid Sting or Rapid Fire makes your Instant Poison also apply Deadly Poison, and increases the damage of Wild Quiver by $984673s3% for $/1000;984673d\r\n\r\nViper Sting now consumes your Deadly Poison, dealing ${$984674m1*2+($PL-20)+0.4*$RAP+0.2*$SP} Nature damage. This deals increased damage for each dose consumed.\r\n\r\n@ext:Toxic Surge effects requires you to be more then 5 yards away from the target.:ext@",
+        "after": "Casting Scorpid Sting or Rapid Fire makes your Instant Poison also apply Deadly Poison, and increases the weapon-damage percentage of Wild Quiver by $984673s3 percentage points for $/1000;984673d\r\n\r\nViper Sting now consumes your Deadly Poison, dealing ${$984674m1*2+($PL-20)+0.4*$RAP+0.2*$SP} Nature damage. This deals increased damage for each dose consumed.\r\n\r\n@ext:Toxic Surge effects requires you to be more then 5 yards away from the target.:ext@"
+      }
+    },
+    "984673": {
+      "170": {
+        "before": "Triggering Instant Poison from your Ranged Weapon now also applies Deadly Poison, and the damage of Wild Quiver Shot is increased by $s3%. Lasts $d.",
+        "after": "Triggering Instant Poison from your Ranged Weapon now also applies Deadly Poison, and Wild Quiver Shot deals an additional $s3 weapon-damage percentage points. Lasts $d."
+      }
+    },
+    "984674": {
+      "1": {
+        "before": 0,
+        "after": 1175
+      },
+      "4": {
+        "before": 2097152,
+        "after": 65538
+      },
+      "5": {
+        "before": 136,
+        "after": 0
+      },
+      "6": {
+        "before": 0,
+        "after": 1073872896
+      },
+      "7": {
+        "before": 65536,
+        "after": 0
+      },
+      "10": {
+        "before": 0,
+        "after": 41943040
+      },
+      "19": {
+        "before": 0,
+        "after": 1
+      },
+      "28": {
+        "before": 1,
+        "after": 18
+      },
+      "30": {
+        "before": 0,
+        "after": 15000
+      },
+      "46": {
+        "before": 6,
+        "after": 114
+      },
+      "47": {
+        "before": 0,
+        "after": 1109393408
+      },
+      "68": {
+        "before": 4294967295,
+        "after": 2
+      },
+      "69": {
+        "before": 0,
+        "after": 262156
+      },
+      "170": {
+        "before": "Viper Sting consumes Deadly Poison and deals ${$984674m1*2+($PL-20)+0.3*$RAP+0.15*$SP} Nature damage, which is further increased for each stack of Deadly Poison you have active on the target.",
+        "after": "Viper Sting consumes Deadly Poison and deals ${$984674m1*2+($PL-20)+0.4*$RAP+0.2*$SP} Nature damage, which is further increased for each stack of Deadly Poison you have active on the target."
+      },
+      "204": {
+        "before": 0,
+        "after": 3
+      },
+      "205": {
+        "before": 0,
+        "after": 133
+      },
+      "206": {
+        "before": 0,
+        "after": 1500
+      }
+    }
+  },
+  "patch-E.MPQ": {
+    "885": {
+      "170": {
+        "before": "Summons your undead minion to you.\n\nThis abillity is usable while shapeshifted.\n\n@ext:|cffff0000NOT VERIFIED|r:ext@",
+        "after": "Summons your undead minion to you.\n\nThis abillity is usable while shapeshifted.\n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "889": {
+      "170": {
+        "before": "Revive your undead minion, returning it to life with $s1% of its base health.\n\n@ext:|cffff0000NOT VERIFIED|r:ext@",
+        "after": "Revive your undead minion, returning it to life with $s1% of its maximum health.\n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "891": {
+      "170": {
+        "before": "Teaches you the necessary abilities to Dominate an Undead companion.\n\nTeaches you Dominate Undead, Raise Undead, Dismiss Undead, Revive Undead and Undead Lore.\n\n@ext:@s:899:0@\n\n|cffff0000NOT VERIFIED|r:ext@",
+        "after": "Teaches you the necessary abilities to Dominate an Undead companion.\n\nTeaches you Dominate Undead, Raise Undead, Dismiss Undead, Revive Undead and Undead Lore.\n\n@ext:@s:899:0@\n\n|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "893": {
+      "170": {
+        "before": "Dismiss your undead minion.\n\n@ext:|cffff0000NOT VERIFIED|r:ext@",
+        "after": "Dismiss your undead minion.\n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "899": {
+      "170": {
+        "before": "Begins dominating an undead to be your companion. \r\n\r\nYour armor is reduced by $891s3% while you focus on dominating the undead for 20 sec. \r\n\r\nIf you lose the undead's attention for any reason, the domination process will fail. Each type of undead has unique abilities that you will be able to make use of.",
+        "after": "Begins dominating an undead to be your companion. \r\n\r\nYour armor is reduced by $891s3% while you focus on dominating the undead for 20 sec. \r\n\r\nIf you lose the undead's attention for any reason, the domination process will fail. Each type of undead has unique abilities that you will be able to make use of.\n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "921": {
+      "170": {
+        "before": "Pick the target's pocket, taking loot from them!\n\n@ext:|cffff0000NOT VERIFIED|r:ext@",
+        "after": "Pick the target's pocket, taking loot from them!\n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "982": {
+      "170": {
+        "before": "Revive your pet, returning it to life with $s1% of its base health.\n\n@ext:|cff00ff00CERTIFIED|r:ext@",
+        "after": "Revive your pet, returning it to life with $s1% of its maximum health.\n\n@ext:|cff00ff00CERTIFIED|r:ext@"
+      }
+    },
+    "31228": {
+      "170": {
+        "before": "You have a $s1% chance to fully absorb an attack which would otherwise kill you, up to a maximum of 15% of your total health. In addition, all damage taken will be reduced by 50% for $45182d. \r\n\r\n\n\n|cFFAAAAAACapstone Bonus: With the final rank of this talent, cheating death also resets your Vanish.|r\n\n@ext:This effect shares a 2 minute cooldown with Ardent Defender and Spirit of Redemption.\n\n|cffff0000NOT VERIFIED|r:ext@",
+        "after": "You have a $s1% chance to fully absorb an attack which would otherwise kill you, up to a maximum of 15% of your total health. In addition, all damage taken will be reduced by 50% for $45182d. \r\n\r\n\n\n|cFFAAAAAACapstone Bonus: With the final rank of this talent, cheating death also resets your Vanish.|r\n\n@ext:This effect shares a 2 minute cooldown with Ardent Defender and Spirit of Redemption.\n\n|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "31229": {
+      "170": {
+        "before": "You have a $s1% chance to fully absorb an attack which would otherwise kill you, up to a maximum of 15% of your total health. In addition, all damage taken will be reduced by 50% for $45182d. \r\n\r\n\n\n|cFFAAAAAACapstone Bonus: With the final rank of this talent, cheating death also resets your Vanish.|r\n\n@ext:This effect shares a 2 minute cooldown with Ardent Defender and Spirit of Redemption.\n\n|cffff0000NOT VERIFIED|r:ext@",
+        "after": "You have a $s1% chance to fully absorb an attack which would otherwise kill you, up to a maximum of 15% of your total health. In addition, all damage taken will be reduced by 50% for $45182d. \r\n\r\n\n\n|cFFAAAAAACapstone Bonus: With the final rank of this talent, cheating death also resets your Vanish.|r\n\n@ext:This effect shares a 2 minute cooldown with Ardent Defender and Spirit of Redemption.\n\n|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "31230": {
+      "170": {
+        "before": "You have a $s1% chance to fully absorb an attack which would otherwise kill you, up to a maximum of 15% of your total health. In addition, all damage taken will be reduced by 50% for $45182d. \r\n\r\n\n\nCapstone Bonus: With the final rank of this talent, cheating death also resets your Vanish.\n\n@ext:This effect shares a 2 minute cooldown with Ardent Defender and Spirit of Redemption.\n\n|cffff0000NOT VERIFIED|r:ext@",
+        "after": "You have a $s1% chance to fully absorb an attack which would otherwise kill you, up to a maximum of 15% of your total health. In addition, all damage taken will be reduced by 50% for $45182d. \r\n\r\n\n\nCapstone Bonus: With the final rank of this talent, cheating death also resets your Vanish.\n\n@ext:This effect shares a 2 minute cooldown with Ardent Defender and Spirit of Redemption.\n\n|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "34455": {
+      "170": {
+        "before": "Increases the damage of all party and raid members by $75593s1%.\r\n\n\r\n\r\nIncreases the damage dealt by Arcane Shot and Steady Shot by $s3%.\n\n@ext:Does not stack with other similar effects.\n\n|cffff0000NOT VERIFIED|r:ext@",
+        "after": "While you have an active pet, increases the damage of all party and raid members by $75593s1%.\r\n\n\r\n\r\nIncreases the damage dealt by Arcane Shot and Steady Shot by $s3%.\n\n@ext:Does not stack with other similar effects.\n\n|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "34459": {
+      "170": {
+        "before": "Increases the damage of all party and raid members by $75446s1%.\r\n\n\r\n\r\nIncreases the damage dealt by Arcane Shot and Steady Shot by $s3%.\n\n@ext:Does not stack with other similar effects.\n\n|cffff0000NOT VERIFIED|r:ext@",
+        "after": "While you have an active pet, increases the damage of all party and raid members by $75446s1%.\r\n\n\r\n\r\nIncreases the damage dealt by Arcane Shot and Steady Shot by $s3%.\n\n@ext:Does not stack with other similar effects.\n\n|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "34460": {
+      "170": {
+        "before": "Increases the damage of all party and raid members by $75447s1%.\r\n\n\r\n\r\nIncreases the damage dealt by Arcane Shot and Steady Shot by $s3%.\n\n@ext:Does not stack with other similar effects.\n\n|cffff0000NOT VERIFIED|r:ext@",
+        "after": "While you have an active pet, increases the damage of all party and raid members by $75447s1%.\r\n\n\r\n\r\nIncreases the damage dealt by Arcane Shot and Steady Shot by $s3%.\n\n@ext:Does not stack with other similar effects.\n\n|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "47541": {
+      "170": {
+        "before": "Fire a blast of unholy energy, causing $<damage> Shadow damage to an enemy target or healing $<healing> damage from a friendly Undead target$?s58677[.  Refunds $58677s1 runic power when used to heal.][.]\n\n@ext:|cffff0000NOT VERIFIED|r:ext@",
+        "after": "Fire a blast of unholy energy, causing $<damage> Shadow damage to an enemy target or healing $<healing> damage from a friendly Undead target$?s58677[.  Refunds $58677s1 runic power when used to heal.][.]\n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "49892": {
+      "170": {
+        "before": "Fire a blast of unholy energy, causing $<damage> Shadow damage to an enemy target or healing $<healing> damage from a friendly Undead target$?s58677[.  Refunds $58677s1 runic power when used to heal.][.]\n\n@ext:|cffff0000NOT VERIFIED|r:ext@",
+        "after": "Fire a blast of unholy energy, causing $<damage> Shadow damage to an enemy target or healing $<healing> damage from a friendly Undead target$?s58677[.  Refunds $58677s1 runic power when used to heal.][.]\n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "49893": {
+      "170": {
+        "before": "Fire a blast of unholy energy, causing $<damage> Shadow damage to an enemy target or healing $<healing> damage from a friendly Undead target$?s58677[.  Refunds $58677s1 runic power when used to heal.][.]\n\n@ext:|cffff0000NOT VERIFIED|r:ext@",
+        "after": "Fire a blast of unholy energy, causing $<damage> Shadow damage to an enemy target or healing $<healing> damage from a friendly Undead target$?s58677[.  Refunds $58677s1 runic power when used to heal.][.]\n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "49894": {
+      "170": {
+        "before": "Fire a blast of unholy energy, causing $<damage> Shadow damage to an enemy target or healing $<healing> damage from a friendly Undead target$?s58677[.  Refunds $58677s1 runic power when used to heal.][.]\n\n@ext:|cffff0000NOT VERIFIED|r:ext@",
+        "after": "Fire a blast of unholy energy, causing $<damage> Shadow damage to an enemy target or healing $<healing> damage from a friendly Undead target$?s58677[.  Refunds $58677s1 runic power when used to heal.][.]\n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "49895": {
+      "170": {
+        "before": "Fire a blast of unholy energy, causing $<damage> Shadow damage to an enemy target or healing $<healing> damage from a friendly Undead target$?s58677[.  Refunds $58677s1 runic power when used to heal.][.]\n\n@ext:|cffff0000NOT VERIFIED|r:ext@",
+        "after": "Fire a blast of unholy energy, causing $<damage> Shadow damage to an enemy target or healing $<healing> damage from a friendly Undead target$?s58677[.  Refunds $58677s1 runic power when used to heal.][.]\n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "109980": {
+      "170": {
+        "before": "Gather information about the target undead.  The tooltip will display damage, health, armor and any special resistances.  In addition, Undead Lore will reveal whether or not the creature is tameable and what abilities the tamed creature has.\n\n@ext:|cffff0000NOT VERIFIED|r:ext@",
+        "after": "Gather information about the target undead.  The tooltip will display damage, health, armor and any special resistances.  In addition, Undead Lore will reveal whether or not the creature is tameable and what abilities the tamed creature has.\n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "414023": {
+      "170": {
+        "before": "@req:5176@\nHunter Shots and Stings has a $984928h% chance to grant |cFFFFFFFFWild Wrath|r, Steady Shot and Chimera Shot have a $h% chance to grant you |cFFFFFFFFWild Wrath|r.\n@s:414024:0@\n\n@ext:|cffff0000NOT VERIFIED|r:ext@",
+        "after": "@req:5176@\nHunter Shots and Stings has a $984928h% chance to grant |cFFFFFFFFWild Wrath|r, Steady Shot and Chimera Shot have a $h% chance to grant you |cFFFFFFFFWild Wrath|r.\n@s:414024:0@\n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "913958": {
+      "170": {
+        "before": "Reduces the chance enemies have to detect you while using Stealth or Prowl.\n\n@ext:|cffff0000NOT VERIFIED|r:ext@",
+        "after": "Reduces the chance enemies have to detect you while using Stealth or Prowl.\n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "914113": {
+      "170": {
+        "before": "Increases the chance to apply Deadly Poison to your target by 3% and the frequency of applying Instant Poison to your target by 6%.\n\n@ext:|cffff0000NOT VERIFIED|r:ext@",
+        "after": "Increases the chance to apply Deadly Poison to your target by 3% and the frequency of applying Instant Poison to your target by 6%.\n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "926174": {
+      "170": {
+        "before": "@req:53209@\nYour Chimera Shot or Mongoose Bite apply a stack of Cobra Venom to the target dealing Nature damage every 3 sec for 15 sec and stacks up to 3 times. \n\nUpon reaching 3 stacks or when the target dies, the poison is expunged, dealing Nature damage to the target and enemies within 10 yards.\n\n@ext:|cffff0000NOT VERIFIED|r:ext@",
+        "after": "@req:53209@\nYour Chimera Shot or Mongoose Bite apply a stack of Cobra Venom to the target dealing Nature damage every 3 sec for 15 sec and stacks up to 3 times. \n\nUpon reaching 3 stacks or when the target dies, the poison is expunged, dealing Nature damage to the target and enemies within 10 yards.\n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "934455": {
+      "170": {
+        "before": "Increases the damage dealt by Arcane Shot and Steady Shot by 5%.\n\n@ext:|cffff0000NOT VERIFIED|r:ext@",
+        "after": "Increases the damage dealt by Arcane Shot and Steady Shot by 5%.\n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "954044": {
+      "170": {
+        "before": "@req:53217@\r\nWhen |cFFFFFFFFLocust Shot|r or |cFFFFFFFFToxic Surge|r hits a target afflicted by your Serpent Sting it reduces the cooldown of your Chimera shot by $/1000;954054s1 seconds.\r\n\r\nWild Quiver hits on targets affected by your |cFFFFFFFFInsect Swarm|r deal additional Nature damage to nearby enemies. Damage is increased on targets affected by your |cFFFFFFFFSerpent Sting|r.\r\n\r\nChimera Shot and |cFFFFFFFFToxic Surge|r can now trigger |cFFFFFFFFWild Quiver|r. \r\n\r\n@s:954052:0@\r\n@s:984672:0@\n\n@ext:|cffff0000NOT VERIFIED|r:ext@",
+        "after": "@req:53217@\r\nWhen |cFFFFFFFFLocust Shot|r or |cFFFFFFFFToxic Surge|r hits a target afflicted by your Serpent Sting it reduces the cooldown of your Chimera shot by $/1000;954054s1 seconds.\r\n\r\nWild Quiver hits on targets affected by your |cFFFFFFFFInsect Swarm|r deal additional Nature damage to nearby enemies. Damage is increased on targets affected by your |cFFFFFFFFSerpent Sting|r.\r\n\r\nChimera Shot and |cFFFFFFFFToxic Surge|r can now trigger |cFFFFFFFFWild Quiver|r. \r\n\r\n@s:954052:0@\r\n@s:984672:0@\n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "954052": {
+      "170": {
+        "before": "@req:56641@\r\nLocust Shot deals $s2% weapon damage as Nature damage, scales with Steady Shot modifiers. This ability is castable while moving. ",
+        "after": "@req:56641@\r\nLocust Shot deals $s2% weapon damage as Nature damage, scales with Steady Shot modifiers. This ability is castable while moving. \n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "954475": {
+      "170": {
+        "before": "@req:56641@\r\nLocust Shot deals $s2% weapon damage as Nature damage, scales with Steady Shot modifiers. This ability is castable while moving. ",
+        "after": "@req:56641@\r\nLocust Shot deals $s2% weapon damage as Nature damage, scales with Steady Shot modifiers. This ability is castable while moving. \n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "954476": {
+      "170": {
+        "before": "@req:56641@\r\nLocust Shot deals $s2% weapon damage as Nature damage, scales with Steady Shot modifiers. This ability is castable while moving. ",
+        "after": "@req:56641@\r\nLocust Shot deals $s2% weapon damage as Nature damage, scales with Steady Shot modifiers. This ability is castable while moving. \n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "954477": {
+      "170": {
+        "before": "@req:56641@\r\nLocust Shot deals $s2% weapon damage as Nature damage, scales with Steady Shot modifiers. This ability is castable while moving. ",
+        "after": "@req:56641@\r\nLocust Shot deals $s2% weapon damage as Nature damage, scales with Steady Shot modifiers. This ability is castable while moving. \n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "954478": {
+      "170": {
+        "before": "@req:56641@\r\nLocust Shot deals $s2% weapon damage as Nature damage, scales with Steady Shot modifiers. This ability is castable while moving. ",
+        "after": "@req:56641@\r\nLocust Shot deals $s2% weapon damage as Nature damage, scales with Steady Shot modifiers. This ability is castable while moving. \n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "954479": {
+      "170": {
+        "before": "@req:56641@\r\nLocust Shot deals $s2% weapon damage as Nature damage, scales with Steady Shot modifiers. This ability is castable while moving. ",
+        "after": "@req:56641@\r\nLocust Shot deals $s2% weapon damage as Nature damage, scales with Steady Shot modifiers. This ability is castable while moving. \n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "954480": {
+      "170": {
+        "before": "@req:56641@\r\nLocust Shot deals $s2% weapon damage as Nature damage, scales with Steady Shot modifiers. This ability is castable while moving. ",
+        "after": "@req:56641@\r\nLocust Shot deals $s2% weapon damage as Nature damage, scales with Steady Shot modifiers. This ability is castable while moving. \n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "954481": {
+      "170": {
+        "before": "@req:56641@\r\nLocust Shot deals $s2% weapon damage as Nature damage, scales with Steady Shot modifiers. This ability is castable while moving. ",
+        "after": "@req:56641@\r\nLocust Shot deals $s2% weapon damage as Nature damage, scales with Steady Shot modifiers. This ability is castable while moving. \n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "979113": {
+      "170": {
+        "before": "@req:2842@\nIf you know Poisons you also learn |cFFFFFFFFPoison Bomb|r.\n@s:979114:0@\nUsing Envenom or Eviscerate has a 20% chance per combo point used to reduce Poison Bombs remaining cooldown by 4 seconds.\n\n@ext:|cffff0000NOT VERIFIED|r:ext@",
+        "after": "@req:2842@\nIf you know Poisons you also learn |cFFFFFFFFPoison Bomb|r.\n@s:979114:0@\nUsing Envenom or Eviscerate has a 20% chance per combo point used to reduce Poison Bombs remaining cooldown by 4 seconds.\n\n@ext:|cffffff00VERIFIED|r:ext@"
+      }
+    },
+    "984672": {
+      "170": {
+        "before": "Casting Scorpid Sting or Rapid Fire makes your Instant Poison also apply Deadly Poison, and increases the damage of Wild Quiver by $984673s3% for $/1000;984673d\r\n\r\nViper Sting now consumes your Deadly Poison, dealing ${$984674m1*2+($PL-20)+0.4*$RAP+0.2*$SP} Nature damage. This deals increased damage for each dose consumed.\r\n\r\n@ext:Toxic Surge effects requires you to be more then 5 yards away from the target.:ext@",
+        "after": "Casting Scorpid Sting or Rapid Fire makes your Instant Poison also apply Deadly Poison, and increases the weapon-damage percentage of Wild Quiver by $984673s3 percentage points for $/1000;984673d\r\n\r\nViper Sting now consumes your Deadly Poison, dealing ${$984674m1*2+($PL-20)+0.4*$RAP+0.2*$SP} Nature damage. This deals increased damage for each dose consumed.\r\n\r\n@ext:Toxic Surge effects requires you to be more then 5 yards away from the target.:ext@"
+      }
+    },
+    "984673": {
+      "170": {
+        "before": "Triggering Instant Poison from your Ranged Weapon now also applies Deadly Poison, and the damage of Wild Quiver Shot is increased by $s3%. Lasts $d.",
+        "after": "Triggering Instant Poison from your Ranged Weapon now also applies Deadly Poison, and Wild Quiver Shot deals an additional $s3 weapon-damage percentage points. Lasts $d."
+      }
+    },
+    "984674": {
+      "1": {
+        "before": 0,
+        "after": 1175
+      },
+      "4": {
+        "before": 2097152,
+        "after": 65538
+      },
+      "5": {
+        "before": 136,
+        "after": 0
+      },
+      "6": {
+        "before": 0,
+        "after": 1073872896
+      },
+      "7": {
+        "before": 65536,
+        "after": 0
+      },
+      "10": {
+        "before": 0,
+        "after": 41943040
+      },
+      "19": {
+        "before": 0,
+        "after": 1
+      },
+      "28": {
+        "before": 1,
+        "after": 18
+      },
+      "30": {
+        "before": 0,
+        "after": 15000
+      },
+      "46": {
+        "before": 6,
+        "after": 114
+      },
+      "47": {
+        "before": 0,
+        "after": 1109393408
+      },
+      "68": {
+        "before": 4294967295,
+        "after": 2
+      },
+      "69": {
+        "before": 0,
+        "after": 262156
+      },
+      "170": {
+        "before": "Viper Sting consumes Deadly Poison and deals ${$984674m1*2+($PL-20)+0.3*$RAP+0.15*$SP} Nature damage, which is further increased for each stack of Deadly Poison you have active on the target.",
+        "after": "Viper Sting consumes Deadly Poison and deals ${$984674m1*2+($PL-20)+0.4*$RAP+0.2*$SP} Nature damage, which is further increased for each stack of Deadly Poison you have active on the target."
+      },
+      "204": {
+        "before": 0,
+        "after": 3
+      },
+      "205": {
+        "before": 0,
+        "after": 133
+      },
+      "206": {
+        "before": 0,
+        "after": 1500
+      }
+    }
+  }
+}
