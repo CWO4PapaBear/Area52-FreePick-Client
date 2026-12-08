@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "0871be4cc5b6b7f90763e7eae89ff33940d59847f4124a764df527c348c9afd0",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-combined-cloud-20261207/manifest.json",
-  "message": "Combined Locust Ranger, pet, Runeforging, Manastorm and Camping repairs.",
+  "manifest_sha256": "e200277f455655f15a2c70fa8dd78180c959a68fe4dd3ff9b5fb2513701d7b27",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-catalog-546b83cd13fb2c1e6b0a5dafcc4f932a/manifest.json",
+  "message": "Featured Build catalog updated.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
