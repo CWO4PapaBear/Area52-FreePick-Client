@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "89ca5a4601452494d7ee8f1276ff0693346bfd3cc70661fe869ac7f106a187b8",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-exorcist-cloud-20261206/manifest.json",
-  "message": "Exorcist Slash prerequisites and concise tooltips.",
+  "manifest_sha256": "0871be4cc5b6b7f90763e7eae89ff33940d59847f4124a764df527c348c9afd0",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-combined-cloud-20261207/manifest.json",
+  "message": "Combined Locust Ranger, pet, Runeforging, Manastorm and Camping repairs.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
