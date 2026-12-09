@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "86467f5c661375f1466129feb950d4c6babf358d427f78f2b5b425333214b901",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-catalog-8d50d23d082b6edecbb08687641bc1f0/manifest.json",
-  "message": "Featured Build catalog updated.",
+  "manifest_sha256": "f93e715c484a76bf688a99709a2bd386e81a8e5eea359a523d9f88c1b6cd0637",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-featured-metadata-20261208/manifest.json",
+  "message": "Featured Build GM saving correction; combat pets and saved rewards preserved.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
