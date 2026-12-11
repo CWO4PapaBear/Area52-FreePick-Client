@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "01f989ba24556e7549f1793c00b81d9866b997fa441cb5c2b40a87c12e33ffef",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-dark-ranger-beast-blade-cloud-20261211/manifest.json",
-  "message": "Dark Ranger combat pet and Beast and Blade verification update.",
+  "manifest_sha256": "9f6252ec93265b7554d36729f7c7c11c923e0960cde5ae78a91eb71cdd91e4d1",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-character-creation-20261211/manifest.json",
+  "message": "Character creation crash correction. Close the game and update through the launcher.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
