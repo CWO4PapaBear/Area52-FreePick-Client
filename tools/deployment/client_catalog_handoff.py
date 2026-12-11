@@ -155,10 +155,10 @@ def service(action):
     subprocess.run(cmd+[NAME],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=60)
 
 
-def probe(request=None, current=None):
+def probe(request=None, current=None, current_world_network=False):
     current=current or inspect_worker()
     network=current['HostConfig']['NetworkMode']
-    if request and request['handoff'].get('worker_modules'):
+    if current_world_network or (request and request['handoff'].get('worker_modules')):
         world=named_worker('area52-staging-worldserver-1')
         require(world and world['State']['Running'],'Active Cloud worldserver network unavailable')
         network='container:'+world['Id']
@@ -257,7 +257,7 @@ def run(request,phase):
             for name,digest in h['artifacts'].items():
                 require((stage/name).is_file() and sha(stage/name)==digest,'Staged input missing or changed')
             probe(request)
-        else:probe()
+        else:probe(current_world_network=bool(h.get('worker_modules')))
     elif phase=='suspend':
         guards(request)
         backup.mkdir(parents=True,exist_ok=True,mode=0o700)

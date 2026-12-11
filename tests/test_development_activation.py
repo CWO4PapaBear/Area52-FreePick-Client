@@ -12,6 +12,15 @@ spec.loader.exec_module(dev)
 
 
 class DevelopmentTests(unittest.TestCase):
+    def test_camping_readonly_template_queries(self):
+        for table, key in [('gameobject_template', 'entry'), ('npc_vendor', 'entry')]:
+            self.package['verification_query'] = (
+                f'SELECT JSON_ARRAY(`{key}`) FROM {table} WHERE {key}=1999800 ORDER BY `{key}`;')
+            dev.validate(self.package, self.root)
+        self.package['verification_query'] = 'DELETE FROM gameobject_template WHERE entry=1999800;'
+        with self.assertRaisesRegex(RuntimeError, 'allowlisted'):
+            dev.validate(self.package, self.root)
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
@@ -52,8 +61,25 @@ class DevelopmentTests(unittest.TestCase):
             command.assert_not_called()
         self.assertFalse((self.root / 'deployments').exists())
 
+    def test_outfit_migration_readback_is_exact_and_read_only(self):
+        queries = (
+            'SELECT JSON_ARRAY(c.account,o.guid,c.name,o.name,o.appearances) FROM '
+            'acore_characters.character_appearance_outfit o JOIN acore_characters.characters c '
+            'ON c.guid=o.guid ORDER BY c.account,o.guid,HEX(o.name)',
+            "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='acore_characters' "
+            "AND table_name='account_appearance_outfit'",
+        )
+        self.package['verification_query'] = ';'.join(queries) + ';'
+        dev.validate(self.package, self.root)
+        for query in (queries[0] + ' FOR UPDATE', queries[0] + ' INTO OUTFILE x',
+                      queries[1].replace('account_appearance_outfit', 'account'),
+                      queries[0] + '; DELETE FROM acore_characters.character_appearance_outfit'):
+            self.package['verification_query'] = query
+            with self.assertRaisesRegex(RuntimeError, 'allowlisted'):
+                dev.validate(self.package, self.root)
+
     def test_cache_catalog_readback_allowlist(self):
-        for table, column in [('item_template', 'entry'), ('quest_template', 'ID'), ('item_loot_template', 'Entry'), ('quest_template_addon', 'ID')]:
+        for table, column in [('item_template', 'entry'), ('quest_template', 'ID'), ('item_loot_template', 'Entry'), ('quest_template_addon', 'ID'), ('manastorm_cache_bracket', 'bracket_id'), ('manastorm_cache_unlock_requirement', 'item_entry')]:
             self.package['verification_query'] = (
                 f'SELECT JSON_ARRAY(`{column}`) FROM {table} WHERE {column} IN (1,2) ORDER BY `{column}`;')
             dev.validate(self.package, self.root)
@@ -65,6 +91,38 @@ class DevelopmentTests(unittest.TestCase):
             'SELECT JSON_ARRAY(`entry`) FROM item_template WHERE entry=1 FOR UPDATE ORDER BY `entry`;',
             'SELECT JSON_ARRAY(`id`) FROM account WHERE id=1 ORDER BY `id`;',
             "SELECT JSON_ARRAY(`entry`) FROM item_template WHERE entry=1 UNION SELECT 1 ORDER BY `entry`;",
+        ):
+            self.package['verification_query'] = query
+            with self.assertRaisesRegex(RuntimeError, 'allowlisted'):
+                dev.validate(self.package, self.root)
+
+    def test_condition_readback_is_bounded_and_read_only(self):
+        self.package['verification_query'] = (
+            'SELECT JSON_ARRAY(`SourceEntry`,`ConditionValue1`) FROM conditions '
+            'WHERE SourceTypeOrReferenceId=19 AND SourceEntry IN (52000,52001) ORDER BY `SourceEntry`;')
+        dev.validate(self.package, self.root)
+        for query in (
+            'DELETE FROM conditions WHERE SourceEntry=52000;',
+            'SELECT JSON_ARRAY(`SourceEntry`) FROM conditions ORDER BY `SourceEntry`;',
+            'SELECT JSON_ARRAY(`SourceEntry`) FROM conditions WHERE SourceEntry=52000 FOR UPDATE ORDER BY `SourceEntry`;',
+            'SELECT JSON_ARRAY(`SourceEntry`) FROM conditions WHERE SourceEntry=52000 UNION SELECT 1 ORDER BY `SourceEntry`;',
+        ):
+            self.package['verification_query'] = query
+            with self.assertRaisesRegex(RuntimeError, 'allowlisted'):
+                dev.validate(self.package, self.root)
+
+    def test_spell_rank_readback_is_bounded_and_read_only(self):
+        self.package['verification_query'] = (
+            'SELECT JSON_ARRAY(`first_spell_id`,`spell_id`,`rank`) FROM spell_ranks '
+            'WHERE first_spell_id=954052 OR spell_id IN (954052,954475) '
+            'ORDER BY `first_spell_id`,`rank`,`spell_id`;')
+        dev.validate(self.package, self.root)
+        for query in (
+            'DELETE FROM spell_ranks WHERE first_spell_id=954052;',
+            'SELECT JSON_ARRAY(`spell_id`) FROM spell_ranks ORDER BY `spell_id`;',
+            'SELECT JSON_ARRAY(`spell_id`) FROM spell_ranks WHERE first_spell_id=954052 FOR UPDATE ORDER BY `spell_id`;',
+            'SELECT JSON_ARRAY(`spell_id`) FROM spell_ranks WHERE first_spell_id=954052 UNION SELECT 1 ORDER BY `spell_id`;',
+            "SELECT JSON_ARRAY(`spell_id`) FROM spell_ranks WHERE first_spell_id=954052 INTO OUTFILE 'x' ORDER BY `spell_id`;",
         ):
             self.package['verification_query'] = query
             with self.assertRaisesRegex(RuntimeError, 'allowlisted'):
@@ -181,9 +239,18 @@ class DevelopmentTests(unittest.TestCase):
         command.assert_not_called()
         with patch.object(dev, 'inspect', return_value={'State': {'Running': True}}), \
                 patch.object(dev, 'command', return_value=b'Shared Manastorm backend initialized.'), \
-                patch.object(dev.time, 'monotonic', side_effect=[0, 1, 181]), \
+                patch.object(dev.time, 'monotonic', side_effect=[0, 1, 901]), \
                 patch.object(dev.time, 'sleep'), \
                 self.assertRaisesRegex(RuntimeError, 'readiness timed out'):
+            dev.ready('expected')
+
+    def test_ready_accepts_slow_seven_minute_startup(self):
+        with patch.object(dev, 'inspect', return_value={'State': {'Running': True}}), \
+                patch.object(dev, 'command', side_effect=[
+                    b'Loading world', b'WORLD: World Initialized In 7 Minutes 5 Seconds',
+                    b'expected /proc/1/exe']), \
+                patch.object(dev.time, 'monotonic', side_effect=[0, 1, 425]), \
+                patch.object(dev.time, 'sleep'):
             dev.ready('expected')
 
     def test_valid_artifacts(self):

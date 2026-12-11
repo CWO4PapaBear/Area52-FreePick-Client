@@ -26,8 +26,13 @@ def validate_dll(package, before, after):
         'area52-development-cloud-release-20261204':(
             'f1969c9d338ec1c643012e4ec52cf48274b9d852439fee42fe93b91310da8c94',
             '0abb7cb9e3f12fbd468bd8d3603998d8b6b6d6129c8c2faa14588fae557e02bc')}
+    approvals['area52-combined-cloud-release-20261207']=(
+        '0abb7cb9e3f12fbd468bd8d3603998d8b6b6d6129c8c2faa14588fae557e02bc',
+        '72e714af4ddbbb7f25637b4286f9a03e759ace15e96f9f0213fc0652446713df')
     approved=approvals.get(package.get('id'))
-    if (package.get('extensions_dll')!='approved_tester_weapon_preview' or
+    flag=('approved_tester_free_unlearning' if package.get('id')=='area52-combined-cloud-release-20261207'
+          else 'approved_tester_weapon_preview')
+    if (package.get('extensions_dll')!=flag or
         not approved or old!=[approved[0]] or new!=[approved[1]]):
         raise ValueError('Tester DLL approval does not match exact release and hashes')
 
@@ -121,7 +126,7 @@ def orchestrate(receipt,check_only,resume,invoke):
 
 def validate(manifest):
     root=manifest.absolute().parent;p=json.loads(manifest.read_text())
-    if p.get('target')!='cloud_release' or p.get('extensions_dll') not in ('excluded','approved_tester_weapon_preview') or not re.fullmatch(r'area52-[a-z0-9-]{1,70}',p.get('id','')):
+    if p.get('target')!='cloud_release' or p.get('extensions_dll') not in ('excluded','approved_tester_weapon_preview','approved_tester_free_unlearning') or not re.fullmatch(r'area52-[a-z0-9-]{1,70}',p.get('id','')):
         raise ValueError('Invalid integrated Cloud scope')
     if p.get('requires_client_closed') or p.get('runner_sha256')!=sha(__file__):raise ValueError('Cloud coordinator mismatch')
     names=set()

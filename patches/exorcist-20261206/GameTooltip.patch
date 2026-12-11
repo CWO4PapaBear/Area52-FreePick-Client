@@ -1,0 +1,54 @@
+--- a/Interface/FrameXML/GameTooltip.lua
++++ b/Interface/FrameXML/GameTooltip.lua
+@@ -352,6 +352,25 @@
+ end
+ 
+ -- TODO: Really need a better solution to modifying game tooltips entirely
++function GameTooltip_GetExorcistUnlockRequirements(spellID)
++    if GetRealmName() ~= "Area 52 - Free-Pick" or not C_Player or not C_Player:IsHero() then return end
++    if spellID ~= 986280 and spellID ~= 986281 and not (spellID >= 986347 and spellID <= 986355) then return end
++
++    local heroic = false
++    for _, rank in ipairs({78, 284, 285, 1608, 11564, 11565, 11566, 11567, 25286, 29707, 30324, 47449, 47450}) do
++        if IsSpellKnown(rank) then heroic = true; break end
++    end
++    local talentRank = C_CharacterAdvancement.GetTalentRankBySpellID(53486) or 0
++    local function requirement(met, label, spell)
++        local icon = spell and select(3, GetSpellInfo(spell))
++        if icon then label = "|T" .. icon .. ":14:14|t " .. label end
++        return (met and "|cff1aff1a" or "|cfff83600") .. "Requires " .. label .. "|r"
++    end
++    return requirement(heroic, "Heroic Strike", 78) .. "\n" ..
++        requirement((UnitLevel("player") or 0) >= 30, "Player Level 30") .. "\n" ..
++        requirement(talentRank >= 1, "Art of War (at least 1 talent point)", 53486)
++end
++
+ function GameTooltip_OnSetSpell(self)
+ 	local spellName, _, spellID = self:GetSpell()
+ 	if not spellID then return end
+@@ -369,6 +388,14 @@
+ 		end
+ 	end
+ 	
++    local exorcistRequirements = GameTooltip_GetExorcistUnlockRequirements(spellID)
++    if exorcistRequirements then
++        local description = _G[self:GetName().."TextLeft2"]
++        if description then
++            description:SetText(exorcistRequirements .. "\n\n" .. (description:GetText() or ""))
++        end
++    end
++
+ 	local characterAdvancementEntry = C_CharacterAdvancement.GetEntryBySpellID(spellID)
+ 	if characterAdvancementEntry then
+ 		local costLine, text, pointsLine, aeLine, levelLine
+@@ -606,6 +633,10 @@
+ 			if not (C_GameMode and C_GameMode:IsGameModeActive(Enum.GameMode.WildCard)) then
+ 				local enchant = C_MysticEnchant.GetEnchantInfoByItem(itemID)
+ 				if enchant then
++                    local exorcistRequirements = GameTooltip_GetExorcistUnlockRequirements(enchant.SpellID)
++                    if exorcistRequirements then
++                        self:AddLine(exorcistRequirements, 1, 1, 1, true)
++                    end
+ 					local requirementsText = GameTooltip_GetEnchantRequirements(enchant)
+ 					if requirementsText then
+ 						self:AddLine(requirementsText, 1, 1, 1, true)

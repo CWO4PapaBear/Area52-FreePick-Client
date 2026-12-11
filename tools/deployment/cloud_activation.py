@@ -15,6 +15,34 @@ STATUS = ROOT / 'etc/pilot-verified-access.json'
 CLIENT = Path('/mnt/d/DML WOTLK Client Side/Ascension A52 Free Pick/ascension-live/ascension-live/Data/area-52')
 CLIENT_CERTIFICATION = CLIENT.parents[1] / 'Interface/AddOns/Area52MysticRules/TesterCertification.lua'
 
+WALLET_TABLES = ','.join("'" + name + "'" for name in (
+    'account_bazaar_token_reserve', 'area52_account_wallet_balance', 'area52_account_wallet_migration',
+    'area52_account_wallet_legacy_source', 'area52_account_wallet_operation', 'area52_account_wallet_reserve',
+    'area52_account_wallet_reserve_operation', 'area52_account_wallet_bound_refund',
+    'area52_account_wallet_bound_refund_redemption', 'area52_account_wallet_physical_guard',
+    'area52_account_wallet_cap_guard', 'area52_account_wallet_source_guard'))
+WALLET_SCHEMA_QUERIES = (
+    "SELECT JSON_ARRAY(TABLE_NAME,ENGINE,TABLE_COLLATION,CREATE_OPTIONS) FROM information_schema.tables "
+    "WHERE TABLE_SCHEMA='acore_characters' AND TABLE_NAME IN (" + WALLET_TABLES + ") ORDER BY TABLE_NAME",
+    "SELECT JSON_ARRAY(TABLE_NAME,COLUMN_NAME,COLUMN_TYPE,IS_NULLABLE,COLUMN_DEFAULT,EXTRA,COLLATION_NAME) "
+    "FROM information_schema.columns WHERE TABLE_SCHEMA='acore_characters' AND TABLE_NAME IN (" +
+    WALLET_TABLES + ") ORDER BY TABLE_NAME,ORDINAL_POSITION",
+    "SELECT JSON_ARRAY(TABLE_NAME,INDEX_NAME,NON_UNIQUE,SEQ_IN_INDEX,COLUMN_NAME,SUB_PART,INDEX_TYPE) "
+    "FROM information_schema.statistics WHERE TABLE_SCHEMA='acore_characters' AND TABLE_NAME IN (" +
+    WALLET_TABLES + ") ORDER BY TABLE_NAME,INDEX_NAME,SEQ_IN_INDEX",
+    "SELECT JSON_ARRAY(t.TABLE_NAME,t.CONSTRAINT_NAME,t.CONSTRAINT_TYPE,c.CHECK_CLAUSE) "
+    "FROM information_schema.table_constraints t LEFT JOIN information_schema.check_constraints c "
+    "ON c.CONSTRAINT_SCHEMA=t.CONSTRAINT_SCHEMA AND c.CONSTRAINT_NAME=t.CONSTRAINT_NAME "
+    "WHERE t.TABLE_SCHEMA='acore_characters' AND t.TABLE_NAME IN (" + WALLET_TABLES +
+    ") ORDER BY t.TABLE_NAME,t.CONSTRAINT_NAME")
+# Owner-approved November 26, packaging/preflight only. Execution still requires
+# a separate explicit activation instruction. No other DLL or package is allowed.
+PREVIEW_NATIVE_TEST = {
+    'id': 'area52-featured-unified-preview-development-20261126-r1',
+    'before': '25f6797ce80acc85e7a57efd81a3a667585d47cb11c0d63ce619eba8c680f9bf',
+    'after': '77ac2c61bff4178476703cadd662f8b765e917642d6f87e680c20b1ecb203c23',
+}
+
 
 def require(value, message):
     if not value:
@@ -44,7 +72,7 @@ def digest(path):
 
 def sql(query):
     return command(['docker', 'exec', '-i', DATABASE, 'sh', '-c',
-                    'MYSQL_PWD="$(cat /run/secrets/mysql-root-password)" exec mysql -uroot -BN --raw acore_world'],
+                    'MYSQL_PWD="$(cat /run/secrets/mysql-root-password)" exec mysql -uroot -BN --raw --default-character-set=utf8mb4 acore_world'],
                    query.encode())
 
 
@@ -80,6 +108,13 @@ def validate(package, payload):
                 'Unapproved cloud client target')
         require(str(target) not in targets and item['artifact'] in names, 'Invalid client artifact')
         targets.add(str(target))
+    for item in package.get('configuration_replacements', []):
+        target = Path(item['target'])
+        require(target == ROOT / 'etc/worldserver.conf', 'Unapproved Cloud configuration target')
+        require(str(target) not in targets and item['artifact'] in names, 'Invalid configuration artifact')
+        require(any(Path(row['path']) == target and row['sha256'] == item['before_sha256']
+                    for row in package['configuration']), 'Configuration replacement lacks baseline guard')
+        targets.add(str(target))
     dbc_names = set()
     for item in package.get('server_dbc_overrides', []):
         require(item['name'] in ('Spell.dbc', 'Item.dbc', 'VanityCollection.dbc'), 'Unapproved server DBC')
@@ -97,8 +132,9 @@ def validate(package, payload):
     require(isinstance(recovery, list) and (not recovery or package.get('account_outfit_readback'))
             and len(recovery) <= 1 and all(isinstance(value, str) and re.fullmatch(r'[0-9a-f]{64}', value)
                                          for value in recovery), 'Invalid account outfit recovery digest')
+    require(type(package.get('account_wallet_rollback_guard', False)) is bool, 'Invalid account wallet guard')
     columns = r'`[A-Za-z0-9_]+`(?:,`[A-Za-z0-9_]+`)*'
-    tables = r'(?:conditions|creature_template|creature_template_model|acore_characters\.(?:area52_build|area52_build_revision|area52_build_featured|area52_build_archetype)|spell_script_names|spell_bonus_data|spell_proc|spell_dbc|spell_group|spell_group_stack_rules|item_template|coa_client_vanity_collection|quest_template|quest_template_addon|item_loot_template|acore_playerbots\.(?:playerbots_legendary_class|playerbots_legendary_weight|playerbots_custom_strategy|playerbots_legendary_pick|playerbots_legendary_enchant))'
+    tables = r'(?:conditions|creature_template|creature_template_model|acore_characters\.(?:area52_build|area52_build_revision|area52_build_featured|area52_build_archetype)|spell_script_names|spell_ranks|spell_bonus_data|spell_proc|spell_dbc|spell_group|spell_group_stack_rules|item_template|coa_client_vanity_collection|quest_template|quest_template_addon|item_loot_template|manastorm_cache_bracket|manastorm_cache_unlock_requirement|gameobject_template|npc_vendor|acore_playerbots\.(?:playerbots_legendary_class|playerbots_legendary_weight|playerbots_custom_strategy|playerbots_legendary_pick|playerbots_legendary_enchant))'
     pattern = r'SELECT JSON_ARRAY\(' + columns + r'\) FROM ' + tables
     literal = r"(?:-?[0-9]+|'[A-Za-z0-9_-]+')"
     term = r'[A-Za-z0-9_]+\s*(?:=\s*' + literal + r'|IN\s*\(' + literal + r'(?:,\s*' + literal + r')*\))'
@@ -107,7 +143,8 @@ def validate(package, payload):
     outfit_query = ('SELECT JSON_ARRAY(c.account,o.guid,c.name,o.name,o.appearances) FROM '
                     'acore_characters.character_appearance_outfit o JOIN acore_characters.characters c '
                     'ON c.guid=o.guid ORDER BY c.account,o.guid,HEX(o.name)')
-    require(queries and all(re.fullmatch(pattern, query) or
+    wallet_queries = WALLET_SCHEMA_QUERIES if package.get('account_wallet_rollback_guard') else ()
+    require(queries and all(re.fullmatch(pattern, query) or query in wallet_queries or
                            (package.get('account_outfit_readback') and query == outfit_query) for query in queries),
             'Preflight requires allowlisted read-only row queries')
 
@@ -162,6 +199,24 @@ def restore_rows(package, payload):
     require(readback(package) == package.get('rollback_rows_sha256', package['before_rows_sha256']), 'Rollback row mismatch')
 
 
+def check_wallet_rollback(package):
+    if not package.get('account_wallet_rollback_guard'):
+        return
+    state = sql("SELECT CASE WHEN EXISTS(SELECT 1 FROM information_schema.tables "
+                "WHERE table_schema='acore_characters' AND table_name='area52_account_wallet_migration') "
+                "THEN 1 WHEN EXISTS(SELECT 1 FROM information_schema.tables "
+                "WHERE table_schema='acore_characters' AND table_name LIKE 'area52_account_wallet%') "
+                "THEN 2 ELSE 0 END;").strip()
+    require(state in (b'0', b'1'), 'Rollback blocked: incomplete or unreadable wallet schema; retain all records.')
+    if state == b'0':
+        return
+    used = sql("SELECT EXISTS(SELECT 1 FROM acore_characters.area52_account_wallet_migration LIMIT 1) "
+               "OR EXISTS(SELECT 1 FROM acore_characters.area52_account_wallet_balance LIMIT 1);").strip()
+    require(used == b'0',
+            'Rollback blocked: account wallets require a compatible server; retain balances, '
+            'receipts, escrow and migration records. Prepare a compatible recovery package.')
+
+
 def retained_name(package):
     return WORLD + '-before-' + package['id']
 
@@ -177,6 +232,7 @@ def check_deployment_target(package):
 def preflight(package, payload):
     validate(package, payload)
     check_cosmetic_rollback(package)
+    check_wallet_rollback(package)
     require(os.access(payload / package['binary'], os.X_OK),
             'Cloud candidate binary is not executable; repair staged file permissions before activation')
     client_closed(package)
@@ -295,11 +351,17 @@ def create_args(current, binary, overrides=(), payload=None):
     return args
 
 
-def ready(expected):
+def ready(expected, wallet=False):
     deadline = time.monotonic() + 180
     while time.monotonic() < deadline:
         require(inspect(WORLD)['State']['Running'], 'Cloud worldserver exited during startup')
         logs = command(['docker', 'logs', WORLD])
+        if wallet:
+            require(not any(marker in logs.lower() for marker in (
+                b'account wallet runtime validation failed',
+                b'account wallet disabled configuration refused',
+                b'account wallet blocked startup')),
+                'Cloud wallet startup blocked; retain wallet data and review the failure')
         if b'world initialized' in logs.lower():
             require(command(['docker', 'exec', WORLD, 'sha256sum', '/proc/1/exe']).decode().split()[0]
                     == expected, 'Cloud runtime hash mismatch')
@@ -334,6 +396,8 @@ def run(manifest, check_only, resume_publish=False):
         shutil.copy2(STATUS, tx / 'status.before.json')
         for index, item in enumerate(package.get('client_replacements', [])):
             shutil.copy2(item['target'], tx / ('client-before-' + str(index)))
+        for index, item in enumerate(package.get('configuration_replacements', [])):
+            shutil.copy2(item['target'], tx / ('configuration-before-' + str(index)))
         (tx / 'container.before.json').write_text(json.dumps(current))
         retained = retained_name(package)
         state = {'status': 'prepared', 'retained_container': retained}
@@ -343,6 +407,7 @@ def run(manifest, check_only, resume_publish=False):
         renamed = False
         changed = False
         changed_clients = []
+        changed_configuration = []
         try:
             record('announcing_cloud_shutdown')
             shutdown_notice(package, current)
@@ -361,6 +426,15 @@ def run(manifest, check_only, resume_publish=False):
             require(not temporary.exists(), 'Status temporary file exists')
             shutil.copy2(payload / package['status'], temporary)
             os.replace(temporary, STATUS)
+            for index, item in enumerate(package.get('configuration_replacements', [])):
+                require(digest(item['target']) == item['before_sha256'], 'Configuration changed during activation')
+                target = Path(item['target'])
+                temporary = target.with_suffix('.activation-tmp')
+                require(not temporary.exists(), 'Configuration temporary file exists')
+                shutil.copy2(payload / item['artifact'], temporary)
+                changed_configuration.append((index, item))
+                os.replace(temporary, target)
+                require(digest(target) == digest(payload / item['artifact']), 'Configuration readback mismatch')
             for index, item in enumerate(package.get('client_replacements', [])):
                 client_closed(package)
                 require(digest(item['target']) == item['before_sha256'], 'Client archive changed during activation')
@@ -377,7 +451,7 @@ def run(manifest, check_only, resume_publish=False):
             command(['docker', 'start', WORLD])
             expected = digest(payload / package['binary'])
             record('verifying_cloud')
-            ready(expected)
+            ready(expected, wallet=True) if package.get('account_wallet_rollback_guard') else ready(expected)
             require(all(inspect(name)['Id'] == identity for name, identity in protected.items()),
                     'Protected container identity changed')
             record('complete')
@@ -394,6 +468,7 @@ def run(manifest, check_only, resume_publish=False):
                     command(['docker', 'stop', '--time', '60', WORLD])
                 try:
                     check_cosmetic_rollback(package)
+                    check_wallet_rollback(package)
                 except Exception:
                     record('rollback_blocked')
                     raise
@@ -408,6 +483,11 @@ def run(manifest, check_only, resume_publish=False):
                             'Client rollback blocked by unrelated file change')
                     shutil.copy2(tx / ('client-before-' + str(index)), item['target'])
                     require(digest(item['target']) == item['before_sha256'], 'Client rollback mismatch')
+                for index, item in reversed(changed_configuration):
+                    require(digest(item['target']) in (item['before_sha256'], digest(payload / item['artifact'])),
+                            'Configuration rollback blocked by unrelated change')
+                    shutil.copy2(tx / ('configuration-before-' + str(index)), item['target'])
+                    require(digest(item['target']) == item['before_sha256'], 'Configuration rollback mismatch')
                 command(['docker', 'rename', retained, WORLD])
             command(['docker', 'update', '--restart',
                      current['HostConfig'].get('RestartPolicy', {}).get('Name', 'no'), WORLD])
