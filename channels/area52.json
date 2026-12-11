@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "63b78736b9ce56c1c9b9e89a0c27b2af9f98fce4862ca460bdc68e5990e2dbb5",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-development-cloud-20261211/manifest.json",
-  "message": "Shared wallet and build controls; preserves current Cloud catalogs.",
+  "manifest_sha256": "5a25e2437139a1623c8aea1eafb69a614800385f6d37d15ba20198134a67869c",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-vanity-wallet-header-20261211/manifest.json",
+  "message": "Vanity currency display repair.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
