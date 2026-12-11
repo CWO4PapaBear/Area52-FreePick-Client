@@ -1,0 +1,8 @@
+{
+  "before_lua_sha256": "1a8bfbf21bd5a3cd2c0d3a7951de7d0f28311e32d9f682f7e936da3e7195e2c9",
+  "candidate_lua_sha256": "4f8aea6988cade2d0c1cc0192c3ec08e359efbbb7668e67a6457a2d256bcf8f1",
+  "development_archive_sha256": "6b8e0b12faad97d878f016faf037d840494ad128a004fe2e2aa048f67ca090a6",
+  "preflight": "passed",
+  "preserved_archive_members": 92,
+  "source_only": true
+}

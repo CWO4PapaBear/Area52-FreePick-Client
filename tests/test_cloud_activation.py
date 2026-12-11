@@ -32,6 +32,16 @@ class CloudTests(unittest.TestCase):
                             Config=dict(Env=['A=B'], WorkingDir='/workspace', User=''),
                             Path='/candidate', Args=['-c', '/config'], Image='sha256:expected')
 
+    def test_cloud_configuration_target_and_baseline(self):
+        target = str(dev.ROOT / 'etc/worldserver.conf')
+        self.package['configuration'] = [dict(path=target, sha256='before')]
+        self.package['configuration_replacements'] = [dict(target=target, artifact='status.json', before_sha256='before')]
+        dev.validate(self.package, self.root)
+        for bad in ('/home/dml/builds/area52-gm-pilot/etc/worldserver.conf', '/srv/area52-staging/etc/authserver.conf'):
+            self.package['configuration_replacements'][0]['target'] = bad
+            with self.assertRaisesRegex(RuntimeError, 'configuration target'):
+                dev.validate(self.package, self.root)
+
     def test_readonly_does_not_execute(self):
         with patch.object(dev, 'preflight', return_value=self.current), patch.object(dev, 'command') as command:
             dev.run(self.manifest, True)
@@ -234,6 +244,11 @@ class CloudTests(unittest.TestCase):
                 status.write_text('original status')
                 archive = target / 'patch-E.MPQ'
                 archive.write_text('original archive')
+                config = target / 'etc/worldserver.conf'
+                config.parent.mkdir()
+                config.write_text('original Cloud configuration')
+                self.package['configuration'] = [dict(path=str(config), sha256=dev.digest(config))]
+                self.package['configuration_replacements'] = [dict(target=str(config), artifact='status.json', before_sha256=dev.digest(config))]
                 self.package.update(before_rows_sha256='before', after_rows_sha256='after')
                 self.package.update(requires_client_closed=False, client_replacements=[])
                 self.manifest.write_text(json.dumps(self.package))
@@ -253,11 +268,13 @@ class CloudTests(unittest.TestCase):
                         with self.assertRaisesRegex(RuntimeError, 'startup'):
                             dev.run(self.manifest, False)
                         self.assertEqual(status.read_text(), 'original status')
+                        self.assertEqual(config.read_text(), 'original Cloud configuration')
                         self.assertEqual(archive.read_text(), 'original archive')
                         self.assertIn('rollback.sql', sql.call_args.args[0])
                     else:
                         dev.run(self.manifest, False)
                         self.assertEqual(status.read_text(), 'status.json')
+                        self.assertEqual(config.read_text(), 'status.json')
                         self.assertEqual(archive.read_text(), 'original archive')
                     closed.assert_not_called()
                     state = json.loads((target / 'deployments' / self.package['id'] / 'state.json').read_text())
