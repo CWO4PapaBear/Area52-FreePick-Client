@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "9c8d49c2eff4ae2e539ac7e2ecec8b356ed480e76894f630fdb0c2d29b8e523a",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-catalog-c403d7e2cc1ec21ea332c397d04c46f5/manifest.json",
-  "message": "Featured Build catalog updated.",
+  "manifest_sha256": "622761cbee5d4f1f70520bc560e4c3929b49fa0d48e881593a2da5c15b8a9ad0",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-giant-pets-mastery-cloud-20261211/manifest.json",
+  "message": "Giant, Avatar, combat pet selection and Build Architect Mastery update.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
