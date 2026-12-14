@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "45351e5a06125a61d95ee093abb6d3cb8463a0dc62aaae4603b6970c5e4e91cf",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-hati-preview-cloud-20261214-r2/manifest.json",
-  "message": "Bestial Ranger character-creation preview: Hati now uses the smaller side placement used by the other ranger pets. Use the launcher to update.",
+  "manifest_sha256": "20276f62fc0048fe12ae598d856dd9ed0920b5e6b6f037f1d5d4f8e6a1b66d45",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-max-build-ui-20261214/manifest.json",
+  "message": "Maximum-level PVE and PVP build categories are now available at every realm cap, including below maximum character level. Use the launcher to update.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
