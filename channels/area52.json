@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "dec7a4a7ac33336cbdad9247e373cb55a4f8c364a8795fd5d7acdb5c39460ea6",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-development-updates-cloud-20261213/manifest.json",
-  "message": "Tested hunter, pet and storm enchant repairs, tooltip corrections and Development fixes. Use the launcher to update before playing.",
+  "manifest_sha256": "405bad8bb504adac770606ddb5e85709ad975a0e30d110819aa631d1ba5cb1e6",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-combat-highlights-20261213/manifest.json",
+  "message": "Kill Command is now learnable at level 30, matching the Bestial Ranger preview. Frenzy Shot now enables your next Kill Shot above the normal health threshold with Unrelenting Wrath. Kill Shot and Exorcist\u2019s Slash highlight during their procs, including on cooldown. Exorcist\u2019s Slash dims without Art of War.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
