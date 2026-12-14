@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "5ed07245b75b8854bf4d08669ce1b9ab43aa0cf34a9790fe7859d5927aef5ee8",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-catalog-6074d9af09519d4390bef8d002cacbc1/manifest.json",
-  "message": "Featured Build catalog updated.",
+  "manifest_sha256": "45351e5a06125a61d95ee093abb6d3cb8463a0dc62aaae4603b6970c5e4e91cf",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-hati-preview-cloud-20261214-r2/manifest.json",
+  "message": "Bestial Ranger character-creation preview: Hati now uses the smaller side placement used by the other ranger pets. Use the launcher to update.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
