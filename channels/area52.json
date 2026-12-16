@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "64fb5245fe61a3f5a028885b5af502f71d6713a3db4f6222fd74b38f476ab559",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-intim-20261214/manifest.json",
-  "message": "Intimidation fixes and normal stun visuals are available. Close the game and use the launcher to update before testing.",
+  "manifest_sha256": "9f50c722b6da5e08afa857f3abea8cb526e5cbb28cd293eb255f544169002d16",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-reconciliation-20261216-r1/manifest.json",
+  "message": "Close Ascension, then use Play to update the Area 52 client.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
