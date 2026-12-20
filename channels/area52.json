@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "9eb336422f86562f05a56ccfe8a049c16b183aa84934328e7995a4408393f4d9",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-storm-giant-20261219/manifest.json",
-  "message": "Storm Giant leveling build fixes are available. Close the game and use the launcher to update your client before testing.",
+  "manifest_sha256": "26dbfe3ad9bd74b9686d15e0d3e1114ef1b9a2c05f97903af275baba6fdf61f9",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-catalog-2de767893367e8e6e1f6079647afbfcb/manifest.json",
+  "message": "Featured Build catalog updated.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
