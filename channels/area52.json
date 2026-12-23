@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "3caed45623bcee4d2864c87e739b69163d119ae56fe8eb13dd626f44c4ccfeda",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-wardrobe-macros-cloud-20261223/manifest.json",
-  "message": "Wardrobe pet replacements, macro tooltips and feral verification. Close the game and update before reconnecting.",
+  "manifest_sha256": "bbf5c305ac211264fb045099e75e93af02067481e492e2cf80c6552bbd280ba3",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-bloodborne-horror-cloud-20261223-r3/manifest.json",
+  "message": "Bloodborne Horror is available. Close the game and update before reconnecting.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
