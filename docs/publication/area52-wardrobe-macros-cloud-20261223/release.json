@@ -1,0 +1,9 @@
+{
+  "id": "area52-wardrobe-macros-cloud-20261223",
+  "server": "caf0241df9703cb0e3a64d24281e442390c5b18efe60b284d83886091bca7c35",
+  "manifest": "3caed45623bcee4d2864c87e739b69163d119ae56fe8eb13dd626f44c4ccfeda",
+  "archive": "c01e2b36461c99b32d6b12311b2a033d8168aa3eb879e6811f84d4e3169fcd03",
+  "rollback": "Isolated template and model SQL rollback and offline file restoration passed.",
+  "checks": "Cloud build, unit, cosmetic_pets and taming_family_calls passed. Lua 5.1 confirmation and ten macro tests passed. Live launcher, delivery and catalog checks passed. In-game visual and pet behavior pending.",
+  "notes": "https://github.com/CWO4PapaBear/Bear-Cave-Launcher/blob/main/docs/publication/area52-wardrobe-macros-cloud-20261223/FULL-NOTES.md"
+}

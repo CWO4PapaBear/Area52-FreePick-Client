@@ -44,14 +44,38 @@ def build(effective, statuses):
         if not ranks:
             continue
         entry = next((by_spell[sid] for sid in ranks if sid in by_spell), 0)
-        audited = any(rows[key].get('status') in ('VERIFIED', 'CERTIFIED')
-                      and set(ranks).issubset(set(map(int, rows[key].get('spells', [])))) for key in sources)
+        own = rows.get(('granted', root), {})
+        audited = own.get('status') in ('VERIFIED', 'CERTIFIED') and set(ranks).issubset(
+            set(map(int, own.get('ranks', own.get('spells', [])))))
         catalog.append({'root': root, 'ranks': ranks, 'entry': entry,
                         'name': spells[root]['name'], 'verified': audited,
                         'sources': [{'kind': key[0], 'id': key[1], 'name': rows[key]['name'],
                                      'spell': key[1] if key[0] == 'mystic' else int(rows[key]['spells'][0])}
                                     for key in sorted(sources)]})
     return catalog
+
+
+def merge_ledger(ledger, catalog):
+    """Update discovered families without discarding independent tester evidence."""
+    import copy
+    result = copy.deepcopy(ledger)
+    existing = {int(r['id']): r for r in result['entries'] if r['kind'] == 'granted'}
+    for record in catalog:
+        if record['entry']:
+            continue
+        root = record['root']
+        row = existing.get(root)
+        if row is None:
+            row = {'kind': 'granted', 'id': root, 'certified': False}
+            result['entries'].append(row)
+        row['ranks'] = list(record['ranks'])
+        if row.get('certified') or row.get('status') == 'CERTIFIED':
+            row['status'], row['certified'] = 'CERTIFIED', True
+        elif record['verified']:
+            row['status'] = 'VERIFIED'
+        elif row.get('status') != 'VERIFIED':
+            row['status'] = 'NOT VERIFIED'
+    return result
 
 
 def lua_value(value):
@@ -78,11 +102,7 @@ def main():
     (args.output / 'GrantedAbilityCatalog.lua').write_text(
         'Area52GrantedAbilityCatalog = ' + lua_value(catalog) + '\n', encoding='utf-8')
     (args.output / 'catalog.json').write_text(json.dumps(catalog, indent=2) + '\n')
-    ledger = json.loads(args.ledger.read_text())
-    ledger['entries'] = [r for r in ledger['entries'] if r['kind'] != 'granted']
-    ledger['entries'].extend({'kind': 'granted', 'id': r['root'], 'ranks': r['ranks'],
-                              'status': 'VERIFIED' if r['verified'] else 'NOT VERIFIED', 'certified': False}
-                             for r in catalog if not r['entry'])
+    ledger = merge_ledger(json.loads(args.ledger.read_text()), catalog)
     ledger['granted_evidence_sha256'] = hashlib.sha256(args.effective.read_bytes() + args.status.read_bytes()).hexdigest()
     (args.output / 'certification-ledger.json').write_text(json.dumps(ledger, indent=2) + '\n')
     print({'families': len(catalog), 'new_certifiable': sum(r['verified'] and not r['entry'] for r in catalog)})
