@@ -1,0 +1,48 @@
+--- a/AppearancePlayerModelMixin.lua
++++ b/AppearancePlayerModelMixin.lua
+@@ -1354,7 +1354,45 @@
+     self:Undress()
+ end
+ 
++local replaceKey = "AREA52_WARDROBE_REPLACE_ACTIVE"
++local function replyPet(self, answer)
++    local data = self.petChoice
++    if not data then return end
++    self.petChoice = nil
++    if answer == "Y" and (not data.owner:IsShown() or UnitGUID("pet") ~= data.guid
++        or AppearanceUtil.GetCategoryAppearanceID(data.category) ~= data.id) then
++        answer = "N"
++    end
++    SendAddonMessage("A52PET", answer .. data.token, "WHISPER", UnitName("player"))
++end
++local function confirmPet(owner, token, id)
++    if not StaticPopupDialogs[replaceKey] then
++        StaticPopupDialogs[replaceKey] = {
++            text = "Permanently abandon %s and summon %s? Your current pet will be lost, including its training. Other stabled pets will be kept.",
++            button1 = "Abandon and summon", button2 = CANCEL,
++            timeout = 28, hideOnEscape = true, whileDead = false,
++            OnAccept = function(self) replyPet(self, "Y") end,
++            OnCancel = function(self) replyPet(self, "N") end,
++        }
++    end
++    StaticPopup_Hide(replaceKey)
++    local guid = UnitGUID("pet")
++    local category
++    for i = 33, 37 do
++        if AppearanceUtil.GetCategoryAppearanceID(i) == id then category = i break end
++    end
++    if not guid or not category then return end
++    local _, _, _, name = C_Appearance.GetAppearanceDisplayInfo(id)
++    local box = StaticPopup_Show(replaceKey, UnitName("pet") or "your pet", (name and name ~= "" and name) or ("pet #" .. id))
++    if box then box.petChoice = {owner=owner, guid=guid, token=token, id=id, category=category} end
++end
+ function AppearancePlayerModelMixin:APPLY_PENDING_APPEARANCE_RESULT(applied, result)
++    local token, id = (result or ""):match("^A52PET|(%d+%-%d+)|(%d+)$")
++    if not applied and token then
++        self.ErrorFrame:Clear()
++        confirmPet(self, token, tonumber(id))
++        return
++    end
+     self:Refresh()
+     if applied then
+         self.ErrorFrame:Clear()
