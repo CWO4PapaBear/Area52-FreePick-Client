@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "bbf5c305ac211264fb045099e75e93af02067481e492e2cf80c6552bbd280ba3",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-bloodborne-horror-cloud-20261223-r3/manifest.json",
-  "message": "Bloodborne Horror is available. Close the game and update before reconnecting.",
+  "manifest_sha256": "1f980d34315f4821d668795a9d51b4a7bcc86cc7722a625a687a2abb74eb3d97",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-astral-visage-cloud-20261223/manifest.json",
+  "message": "Astral Visage is available. Close the game and update before reconnecting.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
