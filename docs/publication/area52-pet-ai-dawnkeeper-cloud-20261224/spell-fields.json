@@ -1,0 +1,330 @@
+{
+  "before": "97b9ca444b3a9031e26a4aa8aab0a72820c3affac6126e54fda145d8d28aeb25",
+  "after": "1b663a413764b18f85f6d62ebab87b22735b816c246355f0677c078c15db36ba",
+  "changes": [
+    [
+      642,
+      170,
+      23664371,
+      "Protects you from all damage and spells for $d, but reduces your damage and healing by $s1%.  \n\nOnce protected, the target cannot be targeted by Divine Shield, Hand of Protection or Lay on Hands again for $25771d.\n\n@ext:Cannot be used within 30 seconds of using Cloak of Shadows, Deterrence, Ice Block or Hand of Protection.\n\n:ext@\n\n@ext:|cffffff00VERIFIED|r:ext@"
+    ],
+    [
+      6117,
+      170,
+      23664735,
+      "@learns:92155@\nReduces magic damage taken by $s1% and allows $s2% of your mana regeneration to continue while casting. Lasts $d.\n\n@ext:Only one type of Mage Armor spell can be active at any time.\n\n:ext@\n\n@ext:|cff00ff00CERTIFIED|r:ext@"
+    ],
+    [
+      8143,
+      170,
+      23664971,
+      "Summons a Tremor Totem with $s1 health at the feet of the caster that shakes the ground around it, removing Fear, Charm and Sleep effects from party members within $8146a1 yards.  Lasts $d.\n\n@ext:This ability is usable while shapeshifted.\n\n:ext@\n\n@ext:|cffffff00VERIFIED|r:ext@"
+    ],
+    [
+      14752,
+      170,
+      23665249,
+      "Holy power infuses the target, increasing their Spirit by $s1 for $d.\n\n@ext:Does not stack with other similar effects.\n\n:ext@\n\n@ext:|cff00ff00CERTIFIED|r:ext@"
+    ],
+    [
+      14913,
+      96,
+      193,
+      null
+    ],
+    [
+      15012,
+      96,
+      193,
+      null
+    ],
+    [
+      19742,
+      170,
+      23665408,
+      "@learns:954711@\nPlaces a Blessing on the friendly target, restoring $s1 mana every 5 seconds for $d.\n\n@ext:Does not stack with other similar effects.\n\n:ext@\n\n@ext:|cff00ff00CERTIFIED|r:ext@"
+    ],
+    [
+      19746,
+      170,
+      23665598,
+      "@learns:92157@\nAll party or raid members within $a1 yards lose $s1% less casting or channeling time when damaged.\n\n@ext:Players may only have one Aura on them per Paladin at any one time.\n\n:ext@\n\n@ext:|cff00ff00CERTIFIED|r:ext@"
+    ],
+    [
+      20210,
+      170,
+      23665826,
+      "Reduces the cooldown of Light's Hammer by $/1000;s3 sec.\r\n\r\nCritical heals with Flash of Light, Holy Light or Holy Shock now has a $h% chance to gain mana equal to $s2% of the base cost of the spell.\n\n@ext:|cffffff00VERIFIED|r:ext@"
+    ],
+    [
+      20212,
+      170,
+      23666058,
+      "Reduces the cooldown of Light's Hammer by $/1000;s3 sec.\r\n\r\nCritical heals with Flash of Light, Holy Light or Holy Shock now has a $h% chance to gain mana equal to $s2% of the base cost of the spell.\n\n@ext:|cffffff00VERIFIED|r:ext@"
+    ],
+    [
+      20213,
+      170,
+      23666290,
+      "Reduces the cooldown of Light's Hammer by $/1000;s3 sec.\r\n\r\nCritical heals with Flash of Light, Holy Light or Holy Shock now has a $h% chance to gain mana equal to $s2% of the base cost of the spell.\n\n@ext:|cffffff00VERIFIED|r:ext@"
+    ],
+    [
+      20473,
+      170,
+      23666522,
+      "Blasts the target with Holy energy, causing $25912s1 Holy damage to an enemy, or $25914s1 healing to an ally.\n\n@ext:|cffffff00VERIFIED|r:ext@"
+    ],
+    [
+      27789,
+      170,
+      23666664,
+      "Increases the range of your damaging spells with a channeling or cast time by $s1 yards. \r\n\r\n@ext:This does not stack with other similar effects.:ext@\r\n\r\nIncreases the radius of your Prayer of Healing, Holy Nova, Divine Hymn, and Circle of Healing spells by $s2%.\n\n|cFFAAAAAACapstone Bonus: Directly healing or directly damaging a target further than 20 yards away from you has a $827790h% chance to restore $827792s1% of your missing mana each second for $827791d. This effect can only occur once every 15 seconds.|r\n\n@ext:|cffffff00VERIFIED|r:ext@"
+    ],
+    [
+      27790,
+      170,
+      23667214,
+      "Increases the range of your damaging spells with a channeling or cast time by $s1 yards. \r\n\r\n@ext:This does not stack with other similar effects.:ext@\r\n\r\nIncreases the radius of your Prayer of Healing, Holy Nova, Divine Hymn, and Circle of Healing spells by $s2%.\n\n|cFFAAAAAACapstone Bonus: Directly healing or directly damaging a target further than 20 yards away from you has a $827790h% chance to restore $827792s1% of your missing mana each second for $827791d. This effect can only occur once every 15 seconds.|r\n\n@ext:|cffffff00VERIFIED|r:ext@"
+    ],
+    [
+      31821,
+      170,
+      23667764,
+      "Reduces the duration of Disorient, Fear, Incapacitate, and Polymorph effects on you by $831821s1%. \n\nEnhances your Paladin Auras to grant immunity to Silence and Interrupt effects for all affected allies and increases the effectiveness of all auras by $s1%. Lasts $d.\n\n@ext:|cffffff00VERIFIED|r:ext@"
+    ],
+    [
+      31884,
+      170,
+      23668064,
+      "Increases all Holy damage and Holy healing caused by $s1% for $d.\n\n@ext:Does not stack with other similar effects.\n\n:ext@\n\n@ext:|cffffff00VERIFIED|r:ext@"
+    ],
+    [
+      33076,
+      170,
+      23668218,
+      "Places a spell on the target that heals them for $s1 the next time they take damage.  When the heal occurs, Prayer of Mending jumps to a party or raid member within $41635a1 yards. Jumps up to $n times and lasts $41635d after each jump.\n\n@ext:This spell can only be placed on one target at a time.\n\n:ext@\n\n@ext:|cffffff00VERIFIED|r:ext@"
+    ],
+    [
+      33142,
+      170,
+      23668555,
+      "Increases the effectiveness of your Holy healing spells by $s2%.\r\n\r\nAdditionally, critical strikes made against you have a $h% chance to reduce your damage taken by $s1% for $33143d if your Primary Stat is Spirit.\n\n@ext:This can only occur once every 20 seconds.\n\n:ext@\n\n@ext:|cffffff00VERIFIED|r:ext@"
+    ],
+    [
+      33145,
+      170,
+      23668857,
+      "Increases the effectiveness of your Holy healing spells by $s2%.\r\n\r\nAdditionally, critical strikes made against you have a $h% chance to reduce your damage taken by $s1% for $33143d if your Primary Stat is Spirit.\n\n@ext:This can only occur once every 20 seconds.\n\n:ext@\n\n@ext:|cffffff00VERIFIED|r:ext@"
+    ],
+    [
+      33146,
+      170,
+      23669159,
+      "Increases the effectiveness of your Holy healing spells by $s2%.\r\n\r\nAdditionally, critical strikes made against you have a $h% chance to reduce your damage taken by $s1% for $33143d if your Primary Stat is Spirit.\n\n@ext:This can only occur once every 20 seconds.\n\n:ext@\n\n@ext:|cffffff00VERIFIED|r:ext@"
+    ],
+    [
+      34908,
+      96,
+      193,
+      null
+    ],
+    [
+      34909,
+      96,
+      193,
+      null
+    ],
+    [
+      34910,
+      96,
+      193,
+      null
+    ],
+    [
+      47509,
+      170,
+      23669461,
+      "Your critical Holy healing spells, including healing-over-time ticks, create a protective barrier absorbing damage up to ${$m1/2}% of the healed amount for $47753d.\r\n\r\nDivine Aegis is doubled for single target heals.\r\n\r\n@ext:Overhealing generates 75% less shielding, and the absorb from Divine Aegis is limited to 10% of the target's maximum health.:ext@\n\n@ext:|cffffff00VERIFIED|r:ext@"
+    ],
+    [
+      47511,
+      170,
+      23669848,
+      "Your critical Holy healing spells, including healing-over-time ticks, create a protective barrier absorbing damage up to ${$m1/2}% of the healed amount for $47753d.\r\n\r\nDivine Aegis is doubled for single target heals.\r\n\r\n@ext:Overhealing generates 75% less shielding, and the absorb from Divine Aegis is limited to 10% of the target's maximum health.:ext@\n\n@ext:|cffffff00VERIFIED|r:ext@"
+    ],
+    [
+      47515,
+      170,
+      23670235,
+      "Your critical Holy healing spells, including healing-over-time ticks, create a protective barrier absorbing damage up to ${$m1/2}% of the healed amount for $47753d.\r\n\r\nDivine Aegis is doubled for single target heals.\r\n\r\n@ext:Overhealing generates 75% less shielding, and the absorb from Divine Aegis is limited to 10% of the target's maximum health.:ext@\n\n@ext:|cffffff00VERIFIED|r:ext@"
+    ],
+    [
+      53501,
+      170,
+      23670622,
+      "Your critical Holy healing spells, including healing-over-time ticks, heal for an additional ${$m2/2}% of the healed amount over 9 seconds.\r\n\nSheath of Light is doubled for Single Target heals.\r\n\n|cFFAAAAAACapstone Bonus: Divine Shield no longer reduces your healing done.|r\n\nThis effect cannot trigger from its own healing.\n\n@ext:|cffffff00VERIFIED|r:ext@"
+    ],
+    [
+      53502,
+      170,
+      23670979,
+      "Your critical Holy healing spells, including healing-over-time ticks, heal for an additional ${$m2/2}% of the healed amount over 9 seconds.\r\n\nSheath of Light is doubled for Single Target heals.\r\n\n|cFFAAAAAACapstone Bonus: Divine Shield no longer reduces your healing done.|r\n\nThis effect cannot trigger from its own healing.\n\n@ext:|cffffff00VERIFIED|r:ext@"
+    ],
+    [
+      53503,
+      170,
+      23671336,
+      "Your critical Holy healing spells, including healing-over-time ticks, heal for an additional ${$m2/2}% of the healed amount over 9 seconds.\r\n\nSheath of Light is doubled for Single Target heals.\r\n\nCapstone Bonus: Divine Shield no longer reduces your healing done.\n\nThis effect cannot trigger from its own healing.\n\n@ext:|cffffff00VERIFIED|r:ext@"
+    ],
+    [
+      53563,
+      170,
+      23671681,
+      "The target becomes a Beacon of Light to all members of your party or raid within a 60 yard radius. Any direct heals you cast on party or raid members will also heal the Beacon for $s1% of the amount healed. Lasts $d.\n\n@ext:Only one target can be the Beacon of Light at a time.\n\n:ext@\n\n@ext:|cffffff00VERIFIED|r:ext@"
+    ],
+    [
+      53569,
+      170,
+      23671997,
+      "Your Holy Shock critical effects reduce the cast time of your next Flash of Light by ${$53672m2/-1000}.2 sec, or increases the critical chance and critical heal effect of your next Holy Light by $53672s1%. Your Flash of Light also heals targets affected by Sacred Shield for an additional $s3% of its healing over $66922d.\n\n@ext:|cffffff00VERIFIED|r:ext@"
+    ],
+    [
+      53576,
+      170,
+      23672352,
+      "Your Holy Shock critical effects reduce the cast time of your next Flash of Light by ${$54149m2/-1000}.1 sec, or increases the critical chance and critical heal effect of your next Holy Light by $54149s1%. Your Flash of Light also heals targets affected by Sacred Shield for an additional $s3% of its healing over $66922d.\n\n@ext:|cffffff00VERIFIED|r:ext@"
+    ],
+    [
+      63731,
+      170,
+      23672707,
+      "The cast time and mana cost of your next Greater Heal or Prayer of Healing spell are reduced by $s1%. Stacks up to 3 times. Lasts $d."
+    ],
+    [
+      63734,
+      170,
+      23672841,
+      "The cast time and mana cost of your next Greater Heal or Prayer of Healing spell are reduced by $s1%. Stacks up to 3 times. Lasts $d."
+    ],
+    [
+      63735,
+      170,
+      23672975,
+      "The cast time and mana cost of your next Greater Heal or Prayer of Healing spell are reduced by $s1%. Stacks up to 3 times. Lasts $d."
+    ],
+    [
+      81520,
+      170,
+      23673109,
+      "When cast on your |cFFFFFFFFBeacon of Light|r target, your |cFFFFFFFFHoly Light|r or |cFFFFFFFFFlash of Light|r radiates outward, healing up to $i friendly targets within $s1 yards of the Beacon for an additional 20%. It also infuses you with |cFFFFFFFFGrowing Light|r.\r\n\r\nCasting |cFFFFFFFFHoly Light|r or |cFFFFFFFFFlash of Light|r on your |cFFFFFFFFBeacon of Light|r target also extends the duration of |cFFFFFFFFBeacon of Light|r by $/1000;977990s2 seconds and reduces the targets physical damage taken by $977990S1% for $977990d. This effect does not stack with other similar effects.\r\n@s:986035:0@\n\n@ext:|cffffff00VERIFIED|r:ext@"
+    ],
+    [
+      84867,
+      170,
+      23673745,
+      "Spirit enables you to fulfill the |cFFFFFFFFHealer Role|r. This primary stat increases your Healing Power and allows you to use unique powerful Healer spells.\n\n@ext:Gain 2 Intellect and 1 Spirit per level. Healing power from Spell Power is doubled: each point grants 2 healing power and 1 spell damage power.\n\n@s:92842:0@\n\n@s:92843:0@\n\n:ext@\n\n@ext:|cffffff00VERIFIED|r:ext@"
+    ],
+    [
+      215012,
+      96,
+      193,
+      null
+    ],
+    [
+      760189,
+      170,
+      23674119,
+      "Increases your critical strike chance with all spells and abilities by $s2%. \r\n\r\nIncreases the amount healed by your Light of Dawn spell by $s1%.\r\n\r\n|cFFAAAAAACapstone Bonus: The targets healed by your Light of Dawn will receive 20% increased healing taken on your next Flash of Light, Holy Light or Holy Shock 20%.|r\n\n@ext:|cffffff00VERIFIED|r:ext@"
+    ],
+    [
+      760190,
+      170,
+      23674469,
+      "Increases your critical strike chance with all spells and abilities by $s2%. \r\n\r\nIncreases the amount healed by your Light of Dawn spell by $s1%.\r\n\r\n|cFFAAAAAACapstone Bonus: The targets healed by your Light of Dawn will receive 20% increased healing taken on your next Flash of Light, Holy Light or Holy Shock by 20%.|r\n\n@ext:|cffffff00VERIFIED|r:ext@"
+    ],
+    [
+      760191,
+      170,
+      23674822,
+      "Increases your critical strike chance with all spells and abilities by $s2%. \r\n\r\nIncreases the amount healed by your Light of Dawn spell by $s1%.\r\n\r\nCapstone Bonus: The targets healed by your Light of Dawn will receive 20% increased healing taken on your next Flash of Light, Holy Light or Holy Shock.\n\n@ext:|cffffff00VERIFIED|r:ext@"
+    ],
+    [
+      827790,
+      170,
+      23675156,
+      "Increases the range of your damaging spells with a channeling or cast time by $s1 yards. \r\n\r\n@ext:This does not stack with other similar effects.:ext@\r\n\r\nIncreases the radius of your Prayer of Healing, Holy Nova, Divine Hymn, and Circle of Healing spells by $s2%.\r\n\nCapstone Bonus: Directly healing or directly damaging a target further than 20 yards away from you has a $h% chance to restore $827792s1% of your missing mana each second for $827791d. This effect can only occur once every 15 seconds.\n\n@ext:|cffffff00VERIFIED|r:ext@"
+    ],
+    [
+      827791,
+      170,
+      23675689,
+      "|cFFAAAAAACapstone Bonus: Directly healing or damaging a target further than 20 yards away from you has a chance to restore 2% of your missing mana each second for 4 seconds. This effect can only occur once every 15 seconds.|r"
+    ],
+    [
+      854149,
+      71,
+      6,
+      null
+    ],
+    [
+      854149,
+      86,
+      1,
+      null
+    ],
+    [
+      854149,
+      95,
+      313,
+      null
+    ],
+    [
+      854149,
+      122,
+      512,
+      null
+    ],
+    [
+      916266,
+      170,
+      23675916,
+      "Increases the spell damage and healing power gains from your Flametongue Weapon, Frostbrand Weapon and Earthliving Weapon enhancements by 20%.\n\n@ext:|cffffff00VERIFIED|r:ext@"
+    ],
+    [
+      920237,
+      170,
+      23676091,
+      "Increases the amount healed by your Holy Light, Flash of Light, Light of Dawn, and the effectiveness of Holy Shock and Light's Hammer spells by $s1%.\n\n@ext:|cffffff00VERIFIED|r:ext@"
+    ],
+    [
+      920359,
+      170,
+      23676273,
+      "Increases the critical effect chance of your Holy Light, Flash of Light, Holy Shock, and Light of Dawn spells by 2%.\n\n@ext:|cffffff00VERIFIED|r:ext@"
+    ],
+    [
+      979164,
+      170,
+      23676422,
+      "@req:20473@\n@req:53576@\nYour Holy Shock healing is increased by 35% on other targets below 35% health. In addition, triggering Infusion of Light now also grants you |cFFFFFFFFDawning Light|r.\n\nDoesn't work with Prayer of Preservation enchant.\n@s:854149:0@\n\n@ext:|cffffff00VERIFIED|r:ext@"
+    ],
+    [
+      979202,
+      170,
+      23676710,
+      "Holy Shock now leaves a |cFFFFFFFFGlimmer of Light|r on any friendly target healed, lasts for $979201d.\r\n\r\n@s:979201:0@\n\n@ext:|cffffff00VERIFIED|r:ext@"
+    ],
+    [
+      979203,
+      170,
+      23676862,
+      "Proc aura for $s1% transfer to Glimmer of Light targets."
+    ],
+    [
+      986084,
+      170,
+      23676919,
+      "Divine Favor makes 30% of your next direct Holy heal on your Beacon of Light radiate outward, healing up to five low-health raid members in addition to the Beacon target within 20 yards.\n\nIn addition, effectively healing with Holy Light reduces the remaining cooldown of Divine Favor by 3 seconds.\n\nDoes not work with Natural Zeal.\n\n@ext:|cffffff00VERIFIED|r:ext@"
+    ]
+  ]
+}
