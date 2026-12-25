@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "6f731426791d8ecb6cf713e4ba622bd7abcc39983c2d1f0698eca7407ef0e7a9",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-pet-ai-dawnkeeper-cloud-20261224/manifest.json",
-  "message": "Dawnkeeper and Bloodborne Horror updates are available. Close the game and update before reconnecting.",
+  "manifest_sha256": "d5bece4f2279a3bed42541458fd1bce7ba373f69612c15892af453f087607d95",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-catalog-51d26f2ce6fe33104566640a99854175/manifest.json",
+  "message": "Featured Build catalog updated.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
