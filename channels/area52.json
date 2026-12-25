@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "d187cf7bd32186dfa746a8b33fbd200c43413fc1d974165c4fe1e06a6a60c301",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-bloodborne-search-cloud-20261224/manifest.json",
-  "message": "Bloodborne Horror Wardrobe search fixed. Close the game and update before reconnecting.",
+  "manifest_sha256": "6f731426791d8ecb6cf713e4ba622bd7abcc39983c2d1f0698eca7407ef0e7a9",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-pet-ai-dawnkeeper-cloud-20261224/manifest.json",
+  "message": "Dawnkeeper and Bloodborne Horror updates are available. Close the game and update before reconnecting.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
