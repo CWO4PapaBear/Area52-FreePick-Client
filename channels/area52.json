@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "ef16ca198f3a852f384e4a5bb4eded8f9ca3da35c95c7808f674b981dc086ae3",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-catalog-d0d804f5453858d11d207c65b743a556/manifest.json",
-  "message": "Featured Build catalog updated.",
+  "manifest_sha256": "29d20c0e6065d81dda3769b3dbb99f19cf7fe0d691030aafcb23409ed42522d1",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-feral-overlay-cloud-20261226/manifest.json",
+  "message": "Fixed the overlapping Mana and Energy bars in feral forms. Close the game and update through the launcher.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
