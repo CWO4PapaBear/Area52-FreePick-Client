@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "d5bece4f2279a3bed42541458fd1bce7ba373f69612c15892af453f087607d95",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-catalog-51d26f2ce6fe33104566640a99854175/manifest.json",
-  "message": "Featured Build catalog updated.",
+  "manifest_sha256": "f97bcca81c4ff28ffb2d2dbc7bb99bfec8b5d9db2a2792a138be31cafa82b56c",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-burst-bars-cloud-20261225/manifest.json",
+  "message": "Hemorrhagic Burst and player resource bars updated. Restart the game through the launcher.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
