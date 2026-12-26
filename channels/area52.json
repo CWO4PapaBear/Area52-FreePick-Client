@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "733f51419c75a8acabcc8ba2e4106e7a9e0e2567d9ca1b8170bc9d543b7c9642",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-flamefist-client-cloud-20261226/manifest.json",
-  "message": "Added the mirrored Flamefist Claw offhand for owners of the original. Close the game and update through the launcher.",
+  "manifest_sha256": "14f457af075aaad29ca26ebba34e2868604d33b180db940f9ef9cc82d7222a01",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-fist-mirrors-client-cloud-20261226/manifest.json",
+  "message": "Mirrored fist weapons and Leader of the Pack spellbook fix. Close the game and update through the launcher.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
