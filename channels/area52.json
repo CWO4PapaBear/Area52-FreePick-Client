@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "f02faf793849cd8929426e033cb599a65527dafd0f6162022dc988d5ebf5653a",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-gutripper-cloud-20261227/manifest.json",
-  "message": "Gutripper combat and tooltip updates. Close the game and update through the launcher.",
+  "manifest_sha256": "6599568b8df661cda449a6bfa54713a0d9fb7f5b13abfec90f7f88a1347dd17a",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-bloodborne-mana-cloud-20261227/manifest.json",
+  "message": "Bloodborne Horror Mana, autocast and tooltip repairs. Close the game and update through the launcher.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
