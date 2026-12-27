@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "6599568b8df661cda449a6bfa54713a0d9fb7f5b13abfec90f7f88a1347dd17a",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-bloodborne-mana-cloud-20261227/manifest.json",
-  "message": "Bloodborne Horror Mana, autocast and tooltip repairs. Close the game and update through the launcher.",
+  "manifest_sha256": "b92a1856f8e86b3784b7852d3914dd7fcee7ff1c4be349ef5fdc58b0a479995e",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-clotting-grip-cloud-20261227/manifest.json",
+  "message": "Hemorrhagic Burst bleed and Clotting Grip visuals. Close the game and update through the launcher.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
