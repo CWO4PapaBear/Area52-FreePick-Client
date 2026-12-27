@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "d79fe68d18b209c8490ed25fd1b50599a5ed5e224db618fdd0d58a283928ec7c",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-grip-shield-cloud-20261227/manifest.json",
-  "message": "Clotting Grip shield visual. Close the game and update through the launcher.",
+  "manifest_sha256": "b39b3a8f49e7753f7cb1892498f45be5dfbae46b82e60538ff537d0b2b12e69b",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-grip-range-cloud-20261227/manifest.json",
+  "message": "Clotting Grip range update. Close the game and update through the launcher.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
