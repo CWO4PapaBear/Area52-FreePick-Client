@@ -51,6 +51,21 @@ class HandoffTests(unittest.TestCase):
         self.h['worker_modules']={'catalog_worker.py':'/opt/featured-catalog/catalog_worker.py'}
         with self.assertRaises(RuntimeError):self.m.module_bindings(self.request,self.stage)
 
+    def test_unstaged_upgrade_probe_keeps_current_inputs(self):
+        spec=importlib.util.spec_from_file_location('unstaged_handoff',PATH);real=importlib.util.module_from_spec(spec);spec.loader.exec_module(real)
+        current={'Image':'image','HostConfig':{'NetworkMode':'container:retired'},'Mounts':[{'Source':'/old/module','Destination':'/opt/featured-catalog/catalog_worker.py'}]}
+        with patch.object(real,'inspect_worker',return_value=current),patch.object(real,'named_worker',return_value={'Id':'active','State':{'Running':True}}),patch.object(real.subprocess,'run') as run:
+            real.probe(current_world_network=True)
+            cmd=run.call_args.args[0]
+            self.assertEqual(cmd[cmd.index('--network')+1],'container:active')
+            self.assertIn('/old/module:/opt/featured-catalog/catalog_worker.py:ro',cmd)
+            self.assertNotIn('/tmp/area52-candidate',str(cmd))
+            real.probe()
+            cmd=run.call_args.args[0]
+            self.assertEqual(cmd[cmd.index('--network')+1],'container:retired')
+        with patch.object(real,'inspect_worker',return_value=current),patch.object(real,'named_worker',return_value={'State':{'Running':False}}),self.assertRaises(RuntimeError):
+            real.probe(current_world_network=True)
+
     def test_candidate_probe_uses_new_modules_and_active_namespace(self):
         spec=importlib.util.spec_from_file_location('real_upgrade_handoff',PATH);real=importlib.util.module_from_spec(spec);spec.loader.exec_module(real)
         current={'Image':'image','HostConfig':{'NetworkMode':'container:retired'},'Mounts':[{'Source':'/old/module','Destination':'/opt/featured-catalog/catalog_worker.py'},{'Source':'/old/inputs','Destination':'/inputs'}]}
@@ -130,7 +145,7 @@ class HandoffTests(unittest.TestCase):
         self.m.locations = lambda req:(self.stage,self.backup)
         self.m.inspect_worker = lambda: {'Image':'image','State':{'Running':self.running}}
         self.m.check_mounts = lambda:None
-        self.m.probe = lambda:self.calls.append('probe')
+        self.m.probe = lambda **kwargs:self.calls.append('probe')
         self.m.verify_feed = lambda req:self.calls.append('feed')
         self.m.copy_atomic = lambda source,target:target.write_bytes(source.read_bytes())
         def docker(action):
