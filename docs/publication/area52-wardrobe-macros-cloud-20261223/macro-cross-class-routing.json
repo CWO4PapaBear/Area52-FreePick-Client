@@ -1,0 +1,36 @@
+{
+  "scope": "Tooltip routing only; no new ability mechanics verification or status promotion",
+  "ability_examples": {
+    "75": "Auto Shot",
+    "78": "Heroic Strike",
+    "116": "Frostbolt",
+    "133": "Fireball",
+    "331": "Healing Wave",
+    "403": "Lightning Bolt",
+    "688": "Summon Imp",
+    "768": "Cat Form",
+    "774": "Rejuvenation",
+    "1120": "Drain Soul",
+    "1752": "Sinister Strike",
+    "2006": "Resurrection",
+    "2061": "Flash Heal",
+    "5143": "Arcane Missiles",
+    "19740": "Blessing of Might",
+    "33876": "Mangle (Cat)",
+    "33878": "Mangle (Bear)",
+    "49576": "Death Grip",
+    "56641": "Steady Shot",
+    "986013": "Rend (Carnage)"
+  },
+  "lookup_paths": [
+    "native macro ID",
+    "name link",
+    "literal spellbook slot"
+  ],
+  "bars": [
+    "actual default action tooltip function",
+    "actual ElvUI action-slot mapping"
+  ],
+  "routing_cases": 120,
+  "result": "PASS"
+}

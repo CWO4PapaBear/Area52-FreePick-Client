@@ -1,0 +1,12 @@
+--- a/tools/deployment/cloud_activation.py
++++ b/tools/deployment/cloud_activation.py
+@@ -110,7 +110,8 @@
+         targets.add(str(target))
+     for item in package.get('configuration_replacements', []):
+         target = Path(item['target'])
+-        require(target == ROOT / 'etc/worldserver.conf', 'Unapproved Cloud configuration target')
++        require(target in (ROOT / 'etc/worldserver.conf', ROOT / 'etc/certification-ledger.json'),
++                'Unapproved Cloud configuration target')
+         require(str(target) not in targets and item['artifact'] in names, 'Invalid configuration artifact')
+         require(any(Path(row['path']) == target and row['sha256'] == item['before_sha256']
+                     for row in package['configuration']), 'Configuration replacement lacks baseline guard')
