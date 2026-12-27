@@ -184,10 +184,10 @@ def validate(manifest):
     if len(files)!=1 or files[0]['sha256']!=after['renderer']['archive']['sha256']:raise ValueError('Archive mismatch')
     if json.loads((root/'cloud/publication/release-config.json').read_text()).get('fixed_manifest') is not True:raise ValueError('Fixed release required')
     if p.get('announce_release',True):
-    notes=json.loads((root/'announcement/config.json').read_text())
-    if notes['id']!=p['id'] or notes.get('include_progress') is not True:raise ValueError('Announcement scope mismatch')
-    for name in ('announce_package.py','publication_common.py','render_progress.py'):
-        if sha(root/'announcement'/name)!=sha(Path(__file__).with_name(name)):raise ValueError('Announcement helper changed')
+        notes=json.loads((root/'announcement/config.json').read_text())
+        if notes['id']!=p['id'] or notes.get('include_progress') is not True:raise ValueError('Announcement scope mismatch')
+        for name in ('announce_package.py','publication_common.py','render_progress.py'):
+            if sha(root/'announcement'/name)!=sha(Path(__file__).with_name(name)):raise ValueError('Announcement helper changed')
     return p
 
 
