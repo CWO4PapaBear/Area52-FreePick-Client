@@ -44,7 +44,7 @@ def digest(path):
 
 def sql(query):
     return command(['docker', 'exec', '-i', DATABASE, 'sh', '-c',
-                    'MYSQL_PWD="$(cat /run/secrets/mysql-root-password)" exec mysql -uroot -BN --raw acore_world'],
+                    'MYSQL_PWD="$(cat /run/secrets/mysql-root-password)" exec mysql -uroot -BN --raw --default-character-set=utf8mb4 acore_world'],
                    query.encode())
 
 
@@ -80,6 +80,13 @@ def validate(package, payload):
                 'Unapproved cloud client target')
         require(str(target) not in targets and item['artifact'] in names, 'Invalid client artifact')
         targets.add(str(target))
+    for item in package.get('configuration_replacements', []):
+        target = Path(item['target'])
+        require(target == ROOT / 'etc/worldserver.conf', 'Unapproved Cloud configuration target')
+        require(str(target) not in targets and item['artifact'] in names, 'Invalid configuration artifact')
+        require(any(Path(row['path']) == target and row['sha256'] == item['before_sha256']
+                    for row in package['configuration']), 'Configuration replacement lacks baseline guard')
+        targets.add(str(target))
     dbc_names = set()
     for item in package.get('server_dbc_overrides', []):
         require(item['name'] in ('Spell.dbc', 'Item.dbc', 'VanityCollection.dbc'), 'Unapproved server DBC')
@@ -98,7 +105,7 @@ def validate(package, payload):
             and len(recovery) <= 1 and all(isinstance(value, str) and re.fullmatch(r'[0-9a-f]{64}', value)
                                          for value in recovery), 'Invalid account outfit recovery digest')
     columns = r'`[A-Za-z0-9_]+`(?:,`[A-Za-z0-9_]+`)*'
-    tables = r'(?:conditions|creature_template|creature_template_model|acore_characters\.(?:area52_build|area52_build_revision|area52_build_featured|area52_build_archetype)|spell_script_names|spell_bonus_data|spell_proc|spell_dbc|spell_group|spell_group_stack_rules|item_template|coa_client_vanity_collection|quest_template|quest_template_addon|item_loot_template|acore_playerbots\.(?:playerbots_legendary_class|playerbots_legendary_weight|playerbots_custom_strategy|playerbots_legendary_pick|playerbots_legendary_enchant))'
+    tables = r'(?:conditions|creature_template|creature_template_model|acore_characters\.(?:area52_build|area52_build_revision|area52_build_featured|area52_build_archetype)|spell_script_names|spell_ranks|spell_bonus_data|spell_proc|spell_dbc|spell_group|spell_group_stack_rules|item_template|coa_client_vanity_collection|quest_template|quest_template_addon|item_loot_template|manastorm_cache_bracket|manastorm_cache_unlock_requirement|gameobject_template|npc_vendor|acore_playerbots\.(?:playerbots_legendary_class|playerbots_legendary_weight|playerbots_custom_strategy|playerbots_legendary_pick|playerbots_legendary_enchant))'
     pattern = r'SELECT JSON_ARRAY\(' + columns + r'\) FROM ' + tables
     literal = r"(?:-?[0-9]+|'[A-Za-z0-9_-]+')"
     term = r'[A-Za-z0-9_]+\s*(?:=\s*' + literal + r'|IN\s*\(' + literal + r'(?:,\s*' + literal + r')*\))'
@@ -334,6 +341,8 @@ def run(manifest, check_only, resume_publish=False):
         shutil.copy2(STATUS, tx / 'status.before.json')
         for index, item in enumerate(package.get('client_replacements', [])):
             shutil.copy2(item['target'], tx / ('client-before-' + str(index)))
+        for index, item in enumerate(package.get('configuration_replacements', [])):
+            shutil.copy2(item['target'], tx / ('configuration-before-' + str(index)))
         (tx / 'container.before.json').write_text(json.dumps(current))
         retained = retained_name(package)
         state = {'status': 'prepared', 'retained_container': retained}
@@ -343,6 +352,7 @@ def run(manifest, check_only, resume_publish=False):
         renamed = False
         changed = False
         changed_clients = []
+        changed_configuration = []
         try:
             record('announcing_cloud_shutdown')
             shutdown_notice(package, current)
@@ -361,6 +371,15 @@ def run(manifest, check_only, resume_publish=False):
             require(not temporary.exists(), 'Status temporary file exists')
             shutil.copy2(payload / package['status'], temporary)
             os.replace(temporary, STATUS)
+            for index, item in enumerate(package.get('configuration_replacements', [])):
+                require(digest(item['target']) == item['before_sha256'], 'Configuration changed during activation')
+                target = Path(item['target'])
+                temporary = target.with_suffix('.activation-tmp')
+                require(not temporary.exists(), 'Configuration temporary file exists')
+                shutil.copy2(payload / item['artifact'], temporary)
+                changed_configuration.append((index, item))
+                os.replace(temporary, target)
+                require(digest(target) == digest(payload / item['artifact']), 'Configuration readback mismatch')
             for index, item in enumerate(package.get('client_replacements', [])):
                 client_closed(package)
                 require(digest(item['target']) == item['before_sha256'], 'Client archive changed during activation')
@@ -408,6 +427,11 @@ def run(manifest, check_only, resume_publish=False):
                             'Client rollback blocked by unrelated file change')
                     shutil.copy2(tx / ('client-before-' + str(index)), item['target'])
                     require(digest(item['target']) == item['before_sha256'], 'Client rollback mismatch')
+                for index, item in reversed(changed_configuration):
+                    require(digest(item['target']) in (item['before_sha256'], digest(payload / item['artifact'])),
+                            'Configuration rollback blocked by unrelated change')
+                    shutil.copy2(tx / ('configuration-before-' + str(index)), item['target'])
+                    require(digest(item['target']) == item['before_sha256'], 'Configuration rollback mismatch')
                 command(['docker', 'rename', retained, WORLD])
             command(['docker', 'update', '--restart',
                      current['HostConfig'].get('RestartPolicy', {}).get('Name', 'no'), WORLD])
