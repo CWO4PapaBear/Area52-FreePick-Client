@@ -55,8 +55,8 @@ def render():
     footer = 558 if extra else 474
     text(45, footer, "Abilities / Talents / Enchants: engineering Verified • tester Certified", 17, muted)
     if extra:
-        text(45, footer + 30, "Builds: Verified = Featured • Certified = all assigned entries Verified", 17, muted)
-        text(45, footer + 59, "+ ground and flying mounts assigned. Qualified builds also count as Featured.", 16, muted)
+        text(45, footer + 30, "Builds: Verified = Featured • Certified = marked READY", 17, muted)
+        text(45, footer + 59, "Featured and READY are counted independently from current build markers.", 16, muted)
     else:
         text(45, footer + 31, "Each entry is counted once in its current status.", 16, muted)
     public = OUT

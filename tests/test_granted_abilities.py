@@ -113,11 +113,23 @@ M.rows={};assert(not M.UpdateRow(b) and icon.OnDragStart==original)
             {'id':'200','present':'true','name':'Damage','rank_root':'200','passive':'false'}]}
         statuses={'entries':[{'kind':'mystic','id':400,'name':'ME','status':'VERIFIED','spells':[400,100,101]}]}
         rows=builder.build(effective,statuses)
-        self.assertEqual(len(rows),1);self.assertEqual(rows[0]['ranks'],[100,101]);self.assertTrue(rows[0]['verified'])
-        statuses['entries'][0]['spells']=[400,100]
+        self.assertEqual(len(rows),1);self.assertEqual(rows[0]['ranks'],[100,101]);self.assertFalse(rows[0]['verified'])
+        statuses['entries'].append({'kind':'granted','id':100,'status':'VERIFIED','ranks':[100,101]})
+        self.assertTrue(builder.build(effective,statuses)[0]['verified'])
+        statuses['entries'][1]['ranks']=[100]
         self.assertFalse(builder.build(effective,statuses)[0]['verified'])
         effective['spells'][1]['attributes0']='128'
         effective['spells'][2]['attributes0']='128'
         self.assertEqual(builder.build(effective,statuses),[])
+
+    def test_ledger_preserves_independent_certification(self):
+        ledger = {'entries': [{'kind':'granted','id':100,'status':'CERTIFIED','certified':True,'ranks':[100]}]}
+        catalog = [{'root':100,'ranks':[100,101],'entry':0,'verified':False},
+                   {'root':200,'ranks':[200],'entry':0,'verified':False}]
+        result = builder.merge_ledger(ledger, catalog)
+        self.assertEqual(result['entries'][0]['status'], 'CERTIFIED')
+        self.assertTrue(result['entries'][0]['certified'])
+        self.assertEqual(result['entries'][1]['status'], 'NOT VERIFIED')
+        self.assertEqual(ledger['entries'][0]['ranks'], [100])
 
 if __name__=='__main__':unittest.main()

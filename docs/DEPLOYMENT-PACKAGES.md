@@ -31,6 +31,19 @@ hash the helper through `stage_publication.py`; completed payloads remain immuta
 
 ## Normal activation
 
+### Engineering Verification before gameplay testing
+
+Once every included item and recursive dependency passes its agreed engineering
+Verification processes, packaging and an explicitly authorized activation may proceed.
+Gameplay testing and tester certification follow activation. An unavailable gameplay
+stage, including a full runner marked INCOMPLETE solely for missing gameplay
+prerequisites, does not block an otherwise completed engineering Verification gate.
+Report that unavailable scope accurately. Source/style, compilation, unit, applicable
+deterministic harness, startup, persistence and combined-build checks still have to pass,
+as do package integrity, client distribution, rollback and preflight checks. Actual
+engineering or preflight failures remain blockers. Use existing activation authorization
+without asking the owner again.
+
 ### Development Server packages
 
 Packages declaring `target: "development"` and `publication_scope: "development_only"`
@@ -280,3 +293,4 @@ enchants, and explain the different build rule in the graphic footer. Use
 audit. Verify catalog/status provenance and freshness before announcement. Discord
 delivery follows verified launcher delivery and catalog handoff, with durable intent
 and message/image receipts to prevent duplicate posts during recovery.
+

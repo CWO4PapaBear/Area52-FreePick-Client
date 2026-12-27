@@ -12,6 +12,20 @@ sys.path.insert(0,str(Path(__file__).parent))
 from client_release_activation import Backend as ClientBackend, sha, save, publication_transaction
 
 
+RECOVERY_MANIFEST = '29943be17f254ffb4292e3ff79c465e03adfe15a53852862b9f3f45f98666e4f'
+RECOVERY_HELPER = 'b8c828b1891922f4638483b5a4dc656e8e8c3f39c09eda76ff5b17cf4e42b24f'
+
+
+def shadowseer_recovery(manifest):
+    if sha(manifest) != RECOVERY_MANIFEST:
+        return False
+    helper = Path(__file__).with_name('shadowseer_publication_recovery.py')
+    if sha(helper) != RECOVERY_HELPER:
+        raise ValueError('Exact publication recovery helper changed')
+    import shadowseer_publication_recovery
+    return shadowseer_publication_recovery.matches_manifest(manifest)
+
+
 def validate_dll(package, before, after):
     def hashes(manifest):
         return [f['sha256'] for c in manifest['components'] for f in c['files'] if f['path'].replace('\\','/').casefold()=='extensions.dll']
@@ -26,8 +40,13 @@ def validate_dll(package, before, after):
         'area52-development-cloud-release-20261204':(
             'f1969c9d338ec1c643012e4ec52cf48274b9d852439fee42fe93b91310da8c94',
             '0abb7cb9e3f12fbd468bd8d3603998d8b6b6d6129c8c2faa14588fae557e02bc')}
+    approvals['area52-combined-cloud-release-20261207']=(
+        '0abb7cb9e3f12fbd468bd8d3603998d8b6b6d6129c8c2faa14588fae557e02bc',
+        '72e714af4ddbbb7f25637b4286f9a03e759ace15e96f9f0213fc0652446713df')
     approved=approvals.get(package.get('id'))
-    if (package.get('extensions_dll')!='approved_tester_weapon_preview' or
+    flag=('approved_tester_free_unlearning' if package.get('id')=='area52-combined-cloud-release-20261207'
+          else 'approved_tester_weapon_preview')
+    if (package.get('extensions_dll')!=flag or
         not approved or old!=[approved[0]] or new!=[approved[1]]):
         raise ValueError('Tester DLL approval does not match exact release and hashes')
 
@@ -45,7 +64,7 @@ def validate_renderer(before, after, handoff):
             raise ValueError('Changed renderer input is not staged and pinned')
     for key in a:
         if a[key]==b[key]:continue
-        if key in ('archive','items'):pinned(b[key])
+        if key in ('archive','items','details'):pinned(b[key])
         elif key=='rewards':
             if set(a[key])!=set(b[key]):raise ValueError('Reward configuration keys drift')
             for name in a[key]:
@@ -87,7 +106,7 @@ def windows_extended_path(path):
     return PureWindowsPath('\\\\?\\UNC\\'+value[2:] if value.startswith('\\\\') else '\\\\?\\'+value)
 
 
-def orchestrate(receipt,check_only,resume,invoke):
+def orchestrate(receipt,check_only,resume,invoke,announce_release=True):
     state=json.loads(receipt.read_text()) if receipt.exists() else dict(done=[],status='new')
     done=state['done']
     complete=invoke('server_state')
@@ -95,16 +114,21 @@ def orchestrate(receipt,check_only,resume,invoke):
         raise RuntimeError('Cloud activation is not independently verified complete; review server transaction')
     if state['status']=='complete':
         if not complete:raise RuntimeError('Completed server has drifted')
-        invoke('verify_delivery');invoke('verify_catalog');invoke('verify_notes');return
+        invoke('verify_delivery');invoke('verify_catalog')
+        if announce_release:invoke('verify_notes')
+        return
     if 'server_activate' in done and not complete:
         raise RuntimeError('Recorded server completion no longer matches Cloud')
     if not complete:invoke('server_preflight')
-    invoke('publication_preflight');invoke('catalog_preflight');invoke('notes_preflight')
+    invoke('publication_preflight');invoke('catalog_preflight')
+    if announce_release:invoke('notes_preflight')
     if check_only:
         print('CHECK ONLY: integrated Cloud server, launcher and catalog preflights passed; no activation or publication.')
         return
     if complete and 'server_activate' not in done:done.append('server_activate')
-    for phase in ('stage','suspend','server_activate','publish','verify_delivery','adopt','start','verify_catalog','announce','verify_notes'):
+    phases=('stage','suspend','server_activate','publish','verify_delivery','adopt','start','verify_catalog')
+    if announce_release:phases+=('announce','verify_notes')
+    for phase in phases:
         if phase in done and phase not in ('verify_delivery','verify_catalog','verify_notes'):continue
         state.update(status='running',phase=phase);save(receipt,state)
         try:
@@ -116,20 +140,23 @@ def orchestrate(receipt,check_only,resume,invoke):
         if phase not in done:done.append(phase)
         save(receipt,state)
     state.update(status='complete');save(receipt,state)
-    print('Cloud server, launcher delivery, catalog handoff and Discord receipt completed.')
+    print('Cloud server, launcher delivery and catalog handoff completed.' + (' Discord receipt verified.' if announce_release else ' No announcement requested.'))
 
 
 def validate(manifest):
     root=manifest.absolute().parent;p=json.loads(manifest.read_text())
-    if p.get('target')!='cloud_release' or p.get('extensions_dll') not in ('excluded','approved_tester_weapon_preview') or not re.fullmatch(r'area52-[a-z0-9-]{1,70}',p.get('id','')):
+    if p.get('target')!='cloud_release' or p.get('extensions_dll') not in ('excluded','approved_tester_weapon_preview','approved_tester_free_unlearning') or not re.fullmatch(r'area52-[a-z0-9-]{1,70}',p.get('id','')):
         raise ValueError('Invalid integrated Cloud scope')
-    if p.get('requires_client_closed') or p.get('runner_sha256')!=sha(__file__):raise ValueError('Cloud coordinator mismatch')
+    if p.get('requires_client_closed') or (p.get('runner_sha256')!=sha(__file__) and not shadowseer_recovery(manifest)):raise ValueError('Cloud coordinator mismatch')
     names=set()
     for row in p['artifacts']:
         f=(root/row['path']).absolute()
         if row['path'] in names or not contained_path(root,f) or not f.is_file() or sha(f)!=row['sha256']:raise ValueError('Artifact mismatch: '+row['path'])
         names.add(row['path'])
-    required={'server/package.json','cloud/catalog_handoff.py','cloud/catalog-baseline/handoff.json','cloud/catalog-baseline/worker-before.json','cloud/publication/release-config.json','announcement/config.json','announcement/notes.md','announcement/progress.json','announcement/snapshot.json','announcement/snapshot-remote.py'}
+    if type(p.get('announce_release',True)) is not bool:raise ValueError('Invalid announcement scope')
+    required={'server/package.json','cloud/catalog_handoff.py','cloud/catalog-baseline/handoff.json','cloud/catalog-baseline/worker-before.json','cloud/publication/release-config.json'}
+    if not shadowseer_recovery(manifest):required.add('cloud/publication/verify_channel_promotion.py')
+    if p.get('announce_release',True):required.update({'announcement/config.json','announcement/notes.md','announcement/progress.json','announcement/snapshot.json','announcement/snapshot-remote.py'})
     if not required<=names:raise ValueError('Missing required release inputs')
     for name in ('client_release_activation.py','client_catalog_handoff.py','cloud_transport.py','cloud_activation.py','cloud_release_notes.py'):
         if p['helper_sha256'].get(name)!=sha(Path(__file__).with_name(name)):raise ValueError('Helper changed: '+name)
@@ -156,14 +183,23 @@ def validate(manifest):
     files=[f for c in json.loads((release/'manifest.json').read_text())['components'] for f in c['files'] if f['path'].lower()=='data/area-52/patch-e.mpq']
     if len(files)!=1 or files[0]['sha256']!=after['renderer']['archive']['sha256']:raise ValueError('Archive mismatch')
     if json.loads((root/'cloud/publication/release-config.json').read_text()).get('fixed_manifest') is not True:raise ValueError('Fixed release required')
-    notes=json.loads((root/'announcement/config.json').read_text())
-    if notes['id']!=p['id'] or notes.get('include_progress') is not True:raise ValueError('Announcement scope mismatch')
-    for name in ('announce_package.py','publication_common.py','render_progress.py'):
-        if sha(root/'announcement'/name)!=sha(Path(__file__).with_name(name)):raise ValueError('Announcement helper changed')
+    if p.get('announce_release',True):
+        notes=json.loads((root/'announcement/config.json').read_text())
+        if notes['id']!=p['id'] or notes.get('include_progress') is not True:raise ValueError('Announcement scope mismatch')
+        for name in ('announce_package.py','publication_common.py','render_progress.py'):
+            if sha(root/'announcement'/name)!=sha(Path(__file__).with_name(name)):raise ValueError('Announcement helper changed')
     return p
 
 
 class Backend(ClientBackend):
+    def publication(self, phase):
+        if not shadowseer_recovery(self.root/'package.json'):
+            return super().publication(phase)
+        from shadowseer_publication_recovery import publication_bridge
+        transaction = publication_transaction(self.tx, create=phase == 'publish')
+        with publication_bridge(self.root, transaction, self.config, phase == 'preflight') as root:
+            subprocess.run([sys.executable, str(root/'publish_client_release.py'), phase, str(root), str(transaction)], check=True)
+
     def server_state(self):
         child=json.loads((self.root/'server/package.json').read_text())
         code='''import json,hashlib,importlib.util
@@ -221,7 +257,7 @@ def main():
     if (root/'package.json').read_bytes()!=args.manifest.read_bytes():raise RuntimeError('Immutable release differs')
     validate(root/'package.json')
     if args.check_only:
-        orchestrate(tx/'receipt.json',True,args.resume_publish,Backend(root,tx,p,read_only=True));return
+        orchestrate(tx/'receipt.json',True,args.resume_publish,Backend(root,tx,p,read_only=True),p.get('announce_release',True));return
     import msvcrt
     transactions.mkdir(exist_ok=True)
     with (transactions/'activation.lock').open('a+b') as lock:
@@ -233,9 +269,9 @@ def main():
                     if not (other/'receipt.json').exists() or json.loads((other/'receipt.json').read_text())['status']!='complete':raise RuntimeError('Unfinished Cloud release: '+other.name)
             if root!=tx/'payload':
                 if args.resume_publish:raise RuntimeError('No immutable release to resume')
-                orchestrate(tx/'receipt.json',True,False,Backend(root,tx,p,read_only=True))
+                orchestrate(tx/'receipt.json',True,False,Backend(root,tx,p,read_only=True),p.get('announce_release',True))
                 tx=prepare_payload(root,canonical_tx);root=tx/'payload'
-            orchestrate(tx/'receipt.json',False,args.resume_publish,Backend(root,tx,p))
+            orchestrate(tx/'receipt.json',False,args.resume_publish,Backend(root,tx,p),p.get('announce_release',True))
         finally:
             lock.seek(0);msvcrt.locking(lock.fileno(),msvcrt.LK_UNLCK,1)
 

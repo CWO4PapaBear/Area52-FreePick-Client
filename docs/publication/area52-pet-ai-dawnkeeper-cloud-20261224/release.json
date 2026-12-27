@@ -1,0 +1,13 @@
+{
+  "base": "area52-bloodborne-search-cloud-20261224",
+  "source": "1ffd38e3613285114c5b828d2a3accf11d632f6e plus packetfix and recorded overlays",
+  "server": "68adb23365c9c315ab541e04cf69aef2c35f0f193a4083e6dbfc3d167e1a723c",
+  "archive": "8aa4c63852da6da653535d52bb3d4b4325c85bd960662957464073f82b10047c",
+  "previous_archive": "95064e3eb542ee9a4a0d4940cbe08fe2a073e36bf293077e29a60b67f5339cf3",
+  "rollback": "offline file round trip and isolated MySQL passed",
+  "scope": "Free Pick Bloodborne Horror only. No live gameplay testing. Fear Ward retains current verified Cloud wording.",
+  "id": "area52-pet-ai-dawnkeeper-cloud-20261224",
+  "feed_commit": "f31b12a71af6a3b68e5829aae011ccbbc0511aa2",
+  "notes": "https://github.com/CWO4PapaBear/Bear-Cave-Launcher/blob/main/docs/publication/area52-pet-ai-dawnkeeper-cloud-20261224/FULL-NOTES.md",
+  "manifest": "6f731426791d8ecb6cf713e4ba622bd7abcc39983c2d1f0698eca7407ef0e7a9"
+}

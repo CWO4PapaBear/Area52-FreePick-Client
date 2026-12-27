@@ -6,32 +6,25 @@ from archetype_progress import summarize
 
 
 class ProgressTests(unittest.TestCase):
-    def setUp(self):
-        self.build = dict(id='one',name='Example',revision=1,spells=[10,10],enchants=[20,20],ground_mount=1,flying_mount=2)
-        self.status = {('advancement',100):'VERIFIED',('mystic',20):'VERIFIED'}
+    def test_ready_is_explicit_and_independent_of_engineering(self):
+        builds = [dict(id='one', name='Example', revision=1, ready=True, featured=False),
+                  dict(id='two', name='Other', revision=2, ready=False, featured=True)]
+        counts, audit = summarize([1, 2, 3], builds, {}, {})
+        self.assertEqual((counts['Total'], counts['VERIFIED'], counts['CERTIFIED']), (3, 1, 1))
+        self.assertTrue(audit[0]['ready'])
+        self.assertFalse(audit[1]['ready'])
 
-    def count(self):
-        return summarize([1,2,3],[self.build],self.status,{'10':[100]})
+    def test_missing_or_ambiguous_ready_rejected(self):
+        for value in (None, 1, '1:1'):
+            with self.assertRaises(ValueError):
+                summarize([1], [dict(id='one', name='Example', revision=1, ready=value)])
 
-    def test_distinct_definitions_and_duplicate_assignments(self):
-        count, audit = self.count()
-        self.assertEqual((count['Total'],count['VERIFIED'],count['CERTIFIED']),(3,1,1))
-        self.assertTrue(audit[0]['qualifies'])
-
-    def test_missing_mount_or_unverified_requirement(self):
-        for field in ('ground_mount','flying_mount'):
-            original=self.build[field];self.build[field]=0
-            self.assertEqual(self.count()[0]['CERTIFIED'],0)
-            self.build[field]=original
-        self.status[('mystic',20)]='NOT VERIFIED'
-        self.assertEqual(self.count()[0]['CERTIFIED'],0)
-
-    def test_unmapped_and_empty_do_not_qualify(self):
-        self.build['spells']=[999]
-        self.assertEqual(self.count()[0]['CERTIFIED'],0)
-        self.build.update(spells=[],enchants=[])
-        self.assertEqual(self.count()[0]['CERTIFIED'],0)
-
-    def test_duplicate_build_rejected(self):
+    def test_duplicate_current_build_rejected(self):
+        build = dict(id='one', name='Example', revision=1, ready=True)
         with self.assertRaises(ValueError):
-            summarize([1],[self.build,self.build],self.status,{'10':[100]})
+            summarize([1], [build, build])
+
+    def test_invalid_catalog_rejected(self):
+        for catalog in ([], [1, 1]):
+            with self.assertRaises(ValueError):
+                summarize(catalog, [])
