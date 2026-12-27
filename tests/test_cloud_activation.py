@@ -32,6 +32,32 @@ class CloudTests(unittest.TestCase):
                             Config=dict(Env=['A=B'], WorkingDir='/workspace', User=''),
                             Path='/candidate', Args=['-c', '/config'], Image='sha256:expected')
 
+    def test_spell_affect_preserves_readonly_and_hash_guards(self):
+        self.check_guarded_server_dbc('SpellAffect.dbc')
+
+    def test_item_enchantment_preserves_readonly_and_hash_guards(self):
+        self.check_guarded_server_dbc('SpellItemEnchantment.dbc')
+
+    def check_guarded_server_dbc(self, name):
+        path = self.root / name
+        path.write_bytes(b'Cloud spell affect fixture')
+        item = dict(name=path.name, artifact=path.name, before_sha256=dev.digest(path))
+        self.package['artifacts'].append(dict(path=path.name, sha256=dev.digest(path)))
+        self.package['server_dbc_overrides'] = [item]
+        dev.validate(self.package, self.root)
+        self.current['Mounts'].append(dict(Type='bind', Source=str(path),
+                                          Destination='/data/dbc/' + name, RW=False))
+        dev.check_server_dbcs(self.current, self.package)
+        args = dev.create_args(self.current, self.root / 'worldserver', [item], self.root)
+        self.assertIn(str(path) + ':/data/dbc/' + name + ':ro', args)
+        path.write_bytes(b'later drift')
+        with self.assertRaisesRegex(RuntimeError, 'Server DBC baseline drift'):
+            dev.check_server_dbcs(self.current, self.package)
+        path.write_bytes(b'Cloud spell affect fixture')
+        item['name'] = 'Extensions.dll'
+        with self.assertRaisesRegex(RuntimeError, 'Unapproved server DBC'):
+            dev.validate(self.package, self.root)
+
     def test_cloud_configuration_target_and_baseline(self):
         target = str(dev.ROOT / 'etc/worldserver.conf')
         self.package['configuration'] = [dict(path=target, sha256='before')]
@@ -47,6 +73,20 @@ class CloudTests(unittest.TestCase):
             dev.run(self.manifest, True)
             command.assert_not_called()
         self.assertFalse((self.root / 'deployments').exists())
+
+    def test_certification_ledger_requires_fixed_target_and_matching_baseline_guard(self):
+        target = str(dev.ROOT / 'etc/certification-ledger.json')
+        self.package['configuration'] = [dict(path=target, sha256='before')]
+        self.package['configuration_replacements'] = [
+            dict(target=target, artifact='status.json', before_sha256='before')]
+        dev.validate(self.package, self.root)
+        self.package['configuration_replacements'][0]['before_sha256'] = 'different'
+        with self.assertRaisesRegex(RuntimeError, 'baseline guard'):
+            dev.validate(self.package, self.root)
+        self.package['configuration_replacements'][0]['before_sha256'] = 'before'
+        self.package['configuration_replacements'][0]['target'] = str(dev.ROOT / 'etc/other-ledger.json')
+        with self.assertRaisesRegex(RuntimeError, 'configuration target'):
+            dev.validate(self.package, self.root)
 
     def test_nonexecutable_binary_rejected_before_server_access(self):
         with patch.object(dev.os, 'access', return_value=False), patch.object(dev, 'inspect') as inspect:

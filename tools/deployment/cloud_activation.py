@@ -110,14 +110,17 @@ def validate(package, payload):
         targets.add(str(target))
     for item in package.get('configuration_replacements', []):
         target = Path(item['target'])
-        require(target == ROOT / 'etc/worldserver.conf', 'Unapproved Cloud configuration target')
+        require(target in (ROOT / 'etc/worldserver.conf', ROOT / 'etc/certification-ledger.json'),
+                'Unapproved Cloud configuration target')
         require(str(target) not in targets and item['artifact'] in names, 'Invalid configuration artifact')
         require(any(Path(row['path']) == target and row['sha256'] == item['before_sha256']
                     for row in package['configuration']), 'Configuration replacement lacks baseline guard')
         targets.add(str(target))
     dbc_names = set()
     for item in package.get('server_dbc_overrides', []):
-        require(item['name'] in ('Spell.dbc', 'Item.dbc', 'VanityCollection.dbc'), 'Unapproved server DBC')
+        require(item['name'] in ('Spell.dbc', 'SpellAffect.dbc', 'SpellItemEnchantment.dbc', 'Item.dbc',
+                                'VanityCollection.dbc', 'CharacterAdvancement.dbc'),
+                'Unapproved server DBC')
         require(item['name'] not in dbc_names and item['artifact'] in names, 'Invalid server DBC artifact')
         require(re.fullmatch(r'[0-9a-f]{64}', item['before_sha256']) is not None, 'Invalid server DBC baseline')
         dbc_names.add(item['name'])
