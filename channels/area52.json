@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "7c12ea3b97d615db9394f4870a15b7d9fc51d4b1db9ef1471fbe8ff03011bc3a",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-school-broom-20261228/manifest.json",
-  "message": "School broom update. Close the game and update through the launcher before reconnecting.",
+  "manifest_sha256": "83cab27d7874712bde27b658f4859db8dc1f3f857fc66a68bef7f85c65be1598",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-rapid-stride-cloud-20261228/manifest.json",
+  "message": "Rapid Stride update. Close the game and update through the launcher before reconnecting.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
