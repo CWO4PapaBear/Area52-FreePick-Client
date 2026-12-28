@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "dc6dda1eb7ba912845328e879a553cafc8e361458cfc53c655b2b1603236d918",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-astral-ui-20261227/manifest.json",
-  "message": "Astral wardrobe titles and previews repaired. Close the game and update through the launcher.",
+  "manifest_sha256": "7c12ea3b97d615db9394f4870a15b7d9fc51d4b1db9ef1471fbe8ff03011bc3a",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-school-broom-20261228/manifest.json",
+  "message": "School broom update. Close the game and update through the launcher before reconnecting.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
