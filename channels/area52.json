@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "89ed5e7296043cbe9d24d327843248dff81f85614a6430d721af1272d2f8f909",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-equipment-manager-20261229/manifest.json",
-  "message": "Equipment Manager now allows gear changes with a saved set selected. Close the game and update through the launcher.",
+  "manifest_sha256": "9193f4257f297608faa86bbe632668c120dd960b8df01131663b6cac0cc46997",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-vanity-mounts-20261229/manifest.json",
+  "message": "Restored 78 Vanity names and updated the Flying School Broom and Luna. Close the game and update through the launcher.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
