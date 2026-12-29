@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "9feca5c16bdf4fe9754969bcb9f7b4545123c2e7b15a9390b4427cc32dc03296",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-coldridge-flashloop-20261229/manifest.json",
-  "message": "Updated armed Coldridge mine animations. Close the game and update through the launcher.",
+  "manifest_sha256": "ce5566b0c31cec172a34de6d306dabd519190626333965f3f9c50dad0680d0e3",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-coldridge-spawnpulse-20261229/manifest.json",
+  "message": "Restored Coldridge mine animations from spawn. Close the game and update through the launcher.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
