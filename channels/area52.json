@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "6e62e85b25945aa8941d108688f65db557b127c9d05eee4721f93f41033aae83",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-coldridge-mines-20261228/manifest.json",
-  "message": "Coldridge mines now blink and apply Embedded Shrapnel. Close the game and update through the launcher.",
+  "manifest_sha256": "92d9a39083b2f8037e1c299e60295cee529c5bae69b4a5fce9be024e759053d5",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-coldridge-pulse-20261229/manifest.json",
+  "message": "Coldridge mines now flash bright red across the whole mine. Close the game and update through the launcher.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
