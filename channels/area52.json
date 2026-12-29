@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "92d9a39083b2f8037e1c299e60295cee529c5bae69b4a5fce9be024e759053d5",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-coldridge-pulse-20261229/manifest.json",
-  "message": "Coldridge mines now flash bright red across the whole mine. Close the game and update through the launcher.",
+  "manifest_sha256": "b6887045f23057cd7bf5b0fef78774bab2151198342475d1a1f30fa0904e8c86",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-evoker-coldridge-20261229/manifest.json",
+  "message": "Evoker repairs and Coldridge mine arming update. Close the game and update through the launcher.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
