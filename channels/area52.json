@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "7010db8724e15c2b765e7612b7df035a2ff45ac0ee94f7b9c90b2e73e12583bb",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-demonic-knowledge-full-cloud-20261229/manifest.json",
-  "message": "Demonic Knowledge is VERIFIED. Close the game and use the launcher to update before logging in.",
+  "manifest_sha256": "191826ea9d36b0c9ec3c8736e716e61a451288e7332737927fb91af732332d19",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-duality-evoker-20261229/manifest.json",
+  "message": "Added Duality and corrected Luna and Flying School Broom icons. Close the game and update through the launcher.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
