@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "9cf5dfdf6406e833d09d13354163b90968f82dd842a37c0f7ed976c852b8f20d",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-duality-rootbound-20261229/manifest.json",
-  "message": "Updated Duality and Rootbound model lookups. Close the game and update through the launcher.",
+  "manifest_sha256": "a7ce68ad48032e1b6e41e0b3785d6cece73ebea70cc016d244a1727ab4c9ef93",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-mount-bindings-20261229/manifest.json",
+  "message": "Updated Duality and Rootbound mount models. Close the game and update through the launcher.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
