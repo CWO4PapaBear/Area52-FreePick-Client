@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "55d7899cf5c16d4965aebe8ac26862a1bdc0b5031ddcbfe1d3d0a9150ef6d87f",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-duality-rider-126633/manifest.json",
-  "message": "Duality display and Rootbound rider and tooltip updates. Close the game and update through the launcher.",
+  "manifest_sha256": "925ba64636904a860603e2a4d79618b6edf476a3f46b3349350592d3cd7b63c6",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-demoniac-cloud-20261230/manifest.json",
+  "message": "Demoniac mechanics and VERIFIED tooltip update. Close the game and update through the launcher.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
