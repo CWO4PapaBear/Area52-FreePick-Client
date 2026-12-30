@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "925ba64636904a860603e2a4d79618b6edf476a3f46b3349350592d3cd7b63c6",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-demoniac-cloud-20261230/manifest.json",
-  "message": "Demoniac mechanics and VERIFIED tooltip update. Close the game and update through the launcher.",
+  "manifest_sha256": "ba1dde812647920d689ac831ba22f5f2933e0007be532f7d0f007b1f1c49f391",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-frost-projectiles-20261230/manifest.json",
+  "message": "Updated Frosty Frost Frostbolt spiral. Close the game and update through the launcher.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
