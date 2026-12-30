@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "356fdbb81f6f9ed8440bbe933c19e44e0c4ae77e1568960e88d5540b2568fe60",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-duality-visibility-20261229/manifest.json",
-  "message": "Updated the Duality mount model, Vanity preview and lantern icon. Close the game and update through the launcher.",
+  "manifest_sha256": "399ba38ad3d78bc161f6caedfb5d702073a59aaf138cdfa583c99005f118f368",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-duality-display-20261229/manifest.json",
+  "message": "Updated Duality model paths and texture references. Close the game and update through the launcher.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
