@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "ba1dde812647920d689ac831ba22f5f2933e0007be532f7d0f007b1f1c49f391",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-frost-projectiles-20261230/manifest.json",
-  "message": "Updated Frosty Frost Frostbolt spiral. Close the game and update through the launcher.",
+  "manifest_sha256": "b5869c6a0e79fc47166858eac2b3250980c8e05e85e1eb7cddd5549e5d6752dd",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-evoker-regression-cloud-20261230/manifest.json",
+  "message": "Evoker enchant effects restored and talent display corrected. Update through the launcher.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
