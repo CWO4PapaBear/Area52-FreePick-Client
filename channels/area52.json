@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "b5869c6a0e79fc47166858eac2b3250980c8e05e85e1eb7cddd5549e5d6752dd",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-evoker-regression-cloud-20261230/manifest.json",
-  "message": "Evoker enchant effects restored and talent display corrected. Update through the launcher.",
+  "manifest_sha256": "485fa4d36080467ac9ae04ee882e6b2fbccf745cef54d44c1dca3edcba868ed5",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-architect-ranks-20261230/manifest.json",
+  "message": "Corrected Build Architect talent display. Close the game and update through the launcher.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
