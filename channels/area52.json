@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "6a9262fcea7af7dc7360845fb9179112b1c97f3f48efd8e9b61d35e816af3606",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-duality-control-20261230/manifest.json",
-  "message": "Duality broom model test and Rootbound mount learning repair. Close the game and update through the launcher.",
+  "manifest_sha256": "55d7899cf5c16d4965aebe8ac26862a1bdc0b5031ddcbfe1d3d0a9150ef6d87f",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-duality-rider-126633/manifest.json",
+  "message": "Duality display and Rootbound rider and tooltip updates. Close the game and update through the launcher.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
