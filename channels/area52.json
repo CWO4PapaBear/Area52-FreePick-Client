@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "5960ae839a0bea6c5899e1fc95383d0a306c7b68c0e00a610c5900d3860a2a91",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-black-cat-scene-20261231/manifest.json",
-  "message": "Black Cat Imp appearance for Evoker. Close the game and update through the launcher.",
+  "manifest_sha256": "861b5409149e9d19e013f49a667eb847fccd935ddf8e9053eae1e1874652016b",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-evoker-vanity-20261231/manifest.json",
+  "message": "Evoker Black Cat preview and Vanity search update. Close the game and update through the launcher.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
