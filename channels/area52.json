@@ -1,8 +1,8 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "c6ba91dba27cbf8ac1ac28e8c0803bd80be44b4f2dbefafb60d7756797d01c82",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-storm-preview-20261231/manifest.json",
+  "manifest_sha256": "a764f859fcae33b1a5c22de8077f4f5ee86228d8791aaddeaff3eef1192d6336",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-storm-framing-20261231/manifest.json",
   "message": "Storm Giant Character Creation preview update. Close the game and update through the launcher.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
