@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "a764f859fcae33b1a5c22de8077f4f5ee86228d8791aaddeaff3eef1192d6336",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-storm-framing-20261231/manifest.json",
-  "message": "Storm Giant Character Creation preview update. Close the game and update through the launcher.",
+  "manifest_sha256": "8159ffa00dbd12a17dd4af5f16cbbd4b8695784628259f212690a3ecaf2064c8",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-demoniac-epics-cloud-20261231/manifest.json",
+  "message": "Warlock Epic Mystic Enchant mechanics updated. Close the game and update through the launcher.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
