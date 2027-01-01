@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "905e9ae210410caf22a0ad1f19dddbdfd6b80d8515684b7eed7dc818af75688e",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-familiar-cycle-20261231/manifest.json",
-  "message": "Feline Familiar Imp skin and Character Creation preview cycles. Close the game and update through the launcher.",
+  "manifest_sha256": "9f2c10ddb27f7a00113f8476bf87cbf8f09bfad0c5df566bebc6c58c39bf2931",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-combat-analytics-20261231/manifest.json",
+  "message": "Combat analytics and full-screen Collections. Close the game and update through the launcher.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
