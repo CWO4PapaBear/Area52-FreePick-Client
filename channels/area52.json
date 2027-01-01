@@ -1,9 +1,9 @@
 {
   "channel": "area52",
   "enabled": true,
-  "manifest_sha256": "1e7c437f45186866f8f2486dca1cd8a6878e3aab9b9bbe46e66d829afa114a49",
-  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-demoniac-20270101/manifest.json",
-  "message": "Demoniac ability and tooltip update. Close the game and update through the launcher.",
+  "manifest_sha256": "cf2f36763fa09976459ddb77a47097e7b6b94b60343e42630ed6236f8153f006",
+  "manifest_url": "https://github.com/CWO4PapaBear/Area52-FreePick-Client/releases/download/area52-fel-clap-20270101/manifest.json",
+  "message": "Thunder Clap visuals. Close the game and update through the launcher.",
   "name": "Area 52 - Free Pick Alpha Test",
   "schema": 1
 }
